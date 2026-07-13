@@ -1,24 +1,162 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight, Droplets, Leaf, Mountain, ShieldCheck, Sparkles } from "lucide-react";
+import bottle from "@/assets/tulasha-bottle.png";
+import { Bubbles, Ripple, WaveDivider } from "@/components/tulasha/WaterBackground";
+import { PRODUCTS } from "@/lib/cart-context";
+import { productImage } from "@/components/tulasha/ProductImage";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: "Tulasha — Drink Tulasha, Live Healthy, Live Better." },
+      { name: "description", content: "Premium bottled spring water from the Aberdare Forest. Order Tulasha for pure, mineral-rich hydration." },
+    ],
+  }),
+  component: Home,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+function Home() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      {/* HERO */}
+      <section className="gradient-hero relative overflow-hidden">
+        <Bubbles count={18} />
+        <div className="pointer-events-none absolute -top-40 left-1/2 h-[700px] w-[700px] -translate-x-1/2 rounded-full bg-aqua/20 blur-3xl" />
+
+        <div className="mx-auto grid max-w-7xl gap-10 px-6 py-24 md:grid-cols-2 md:py-32">
+          <div className="relative z-10 flex flex-col justify-center">
+            <span className="glass mb-6 inline-flex w-fit items-center gap-2 rounded-full px-4 py-1.5 text-xs font-medium text-ocean">
+              <Sparkles className="h-3.5 w-3.5 text-aqua" />
+              Sourced from the Aberdare Forest
+            </span>
+            <h1 className="font-display text-5xl leading-[1.05] text-ocean md:text-7xl">
+              Purity, <span className="text-gradient-royal">bottled</span> at the source.
+            </h1>
+            <p className="mt-6 max-w-lg text-lg text-muted-foreground">
+              Drink Tulasha, Live Healthy, Live Better. Naturally filtered through bamboo roots and volcanic rock — mineralised by nature herself.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link to="/checkout" className="btn-crystal inline-flex items-center gap-2">
+                Order Now <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link to="/products" className="btn-ghost-crystal inline-flex items-center gap-2">
+                View Products
+              </Link>
+            </div>
+
+            <div className="mt-12 grid grid-cols-3 gap-4">
+              {[
+                { k: "100%", v: "Natural spring" },
+                { k: "UV", v: "Purified" },
+                { k: "1st", v: "Kinangop source" },
+              ].map((s) => (
+                <div key={s.v} className="glass rounded-2xl p-4 text-center">
+                  <div className="font-display text-2xl text-royal">{s.k}</div>
+                  <div className="text-xs text-muted-foreground">{s.v}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="relative flex items-center justify-center">
+            <Ripple className="h-80 w-80 md:h-96 md:w-96" />
+            <div
+              className="pointer-events-none absolute h-96 w-96 rounded-full opacity-60 blur-3xl md:h-[520px] md:w-[520px]"
+              style={{ background: "radial-gradient(circle, var(--aqua), transparent 70%)" }}
+            />
+            <img
+              src={bottle}
+              alt="Tulasha premium bottled spring water"
+              width={520}
+              height={780}
+              className="relative z-10 max-h-[560px] w-auto drop-shadow-[0_40px_60px_rgba(30,58,138,0.35)] animate-float"
+            />
+          </div>
+        </div>
+
+        <WaveDivider color="white" />
+      </section>
+
+      {/* VALUES */}
+      <section className="bg-white py-24">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-sm uppercase tracking-[0.3em] text-aqua">Why Tulasha</p>
+            <h2 className="mt-3 font-display text-4xl text-ocean md:text-5xl">
+              Nature's finest, refined by science.
+            </h2>
+          </div>
+
+          <div className="mt-16 grid gap-6 md:grid-cols-4">
+            {[
+              { Icon: Mountain, title: "Aberdare Source", desc: "From the highest point of the Aberdare Forest." },
+              { Icon: Leaf, title: "Bamboo Filtered", desc: "Cleaned by dense bamboo roots and volcanic rock." },
+              { Icon: Droplets, title: "Mineral Rich", desc: "Naturally mineralised for a crisp, refreshing taste." },
+              { Icon: ShieldCheck, title: "UV & Carbon", desc: "Microfiltration and UV treatment for absolute purity." },
+            ].map(({ Icon, title, desc }) => (
+              <div key={title} className="glass tilt-3d rounded-3xl p-6">
+                <div className="gradient-crystal mb-4 flex h-12 w-12 items-center justify-center rounded-2xl text-white shadow-crystal">
+                  <Icon className="h-5 w-5" />
+                </div>
+                <h3 className="font-display text-xl text-ocean">{title}</h3>
+                <p className="mt-2 text-sm text-muted-foreground">{desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* PRODUCTS PREVIEW */}
+      <section className="relative overflow-hidden bg-ice py-24">
+        <div className="pointer-events-none absolute -left-40 top-40 h-80 w-80 rounded-full bg-aqua/20 blur-3xl" />
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-sm uppercase tracking-[0.3em] text-aqua">The Collection</p>
+              <h2 className="mt-2 font-display text-4xl text-ocean md:text-5xl">Every size, same purity.</h2>
+            </div>
+            <Link to="/products" className="btn-ghost-crystal inline-flex items-center gap-2">
+              Shop all <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
+            {PRODUCTS.map((p) => (
+              <Link
+                key={p.id}
+                to="/products"
+                className="glass tilt-3d group relative flex flex-col items-center overflow-hidden rounded-3xl p-8"
+              >
+                <div className="absolute inset-x-6 top-6 h-40 rounded-full bg-aqua/20 blur-3xl transition-opacity group-hover:opacity-80" />
+                <img src={productImage(p.id)} alt={p.name} className="relative z-10 h-64 w-auto object-contain" loading="lazy" width={400} height={500} />
+                <h3 className="mt-6 font-display text-2xl text-ocean">{p.name}</h3>
+                <p className="text-sm text-muted-foreground">{p.size}</p>
+                <div className="mt-3 font-display text-xl text-royal">KSh {p.price}</div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="relative overflow-hidden py-24">
+        <div className="gradient-royal absolute inset-x-6 inset-y-6 rounded-[3rem] md:inset-x-12" />
+        <div className="relative mx-auto flex max-w-5xl flex-col items-center px-8 py-16 text-center text-white">
+          <Sparkles className="h-8 w-8 text-aqua" />
+          <h2 className="mt-4 font-display text-4xl md:text-5xl">Drink Tulasha. Live Better.</h2>
+          <p className="mt-4 max-w-xl text-white/80">
+            Fresh from the Kinangop spring, delivered to your door.
+          </p>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <Link to="/products" className="rounded-full bg-white px-8 py-3 font-medium text-royal transition-transform hover:scale-105">
+              Shop Products
+            </Link>
+            <Link to="/about" className="rounded-full border border-white/30 px-8 py-3 font-medium text-white transition-colors hover:bg-white/10">
+              Our Story
+            </Link>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }
