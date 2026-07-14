@@ -4,6 +4,7 @@ import bottle from "@/assets/tulasha-bottle.png";
 import { Bubbles, Ripple, WaveDivider } from "@/components/tulasha/WaterBackground";
 import { PRODUCTS } from "@/lib/cart-context";
 import { productImage } from "@/components/tulasha/ProductImage";
+import { Reveal } from "@/components/tulasha/Reveal";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -25,26 +26,30 @@ function Home() {
 
         <div className="mx-auto grid max-w-7xl gap-10 px-6 py-24 md:grid-cols-2 md:py-32">
           <div className="relative z-10 flex flex-col justify-center">
-            <span className="glass mb-6 inline-flex w-fit items-center gap-2 rounded-full px-4 py-1.5 text-xs font-medium text-ocean">
+            <span className="glass mb-6 inline-flex w-fit items-center gap-2 rounded-full px-4 py-1.5 text-xs font-medium text-ocean hero-drop">
               <Sparkles className="h-3.5 w-3.5 text-aqua" />
               Sourced from the Aberdare Forest
             </span>
             <h1 className="font-display text-5xl leading-[1.05] text-ocean md:text-7xl">
-              Purity, <span className="text-gradient-royal">bottled</span> at the source.
+              <span className="word-rise" style={{ animationDelay: "0.1s" }}>Purity,&nbsp;</span>
+              <span className="word-rise text-gradient-royal" style={{ animationDelay: "0.3s" }}>bottled</span>
+              <span className="word-rise" style={{ animationDelay: "0.5s" }}>&nbsp;at the source.</span>
             </h1>
-            <p className="mt-6 max-w-lg text-lg text-muted-foreground">
-              Drink Tulasha, Live Healthy, Live Better. Naturally filtered through bamboo roots and volcanic rock — mineralised by nature herself.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <Reveal delay={400}>
+              <p className="mt-6 max-w-lg text-lg text-muted-foreground">
+                Drink Tulasha, Live Healthy, Live Better. Naturally filtered through bamboo roots and volcanic rock — mineralised by nature herself.
+              </p>
+            </Reveal>
+            <Reveal delay={550} className="mt-8 flex flex-wrap gap-3">
               <Link to="/checkout" className="btn-crystal inline-flex items-center gap-2">
                 Order Now <ArrowRight className="h-4 w-4" />
               </Link>
               <Link to="/products" className="btn-ghost-crystal inline-flex items-center gap-2">
                 View Products
               </Link>
-            </div>
+            </Reveal>
 
-            <div className="mt-12 grid grid-cols-3 gap-4">
+            <Reveal delay={700} className="mt-12 grid grid-cols-3 gap-4">
               {[
                 { k: "100%", v: "Natural spring" },
                 { k: "UV", v: "Purified" },
@@ -55,7 +60,7 @@ function Home() {
                   <div className="text-xs text-muted-foreground">{s.v}</div>
                 </div>
               ))}
-            </div>
+            </Reveal>
           </div>
 
           <div className="relative flex items-center justify-center">
@@ -69,7 +74,7 @@ function Home() {
               alt="Tulasha premium bottled spring water"
               width={520}
               height={780}
-              className="relative z-10 max-h-[560px] w-auto drop-shadow-[0_40px_60px_rgba(30,58,138,0.35)] animate-float"
+              className="relative z-10 max-h-[560px] w-auto drop-shadow-[0_40px_60px_rgba(30,58,138,0.35)] animate-float hero-drop"
             />
           </div>
         </div>
@@ -80,12 +85,12 @@ function Home() {
       {/* VALUES */}
       <section className="bg-white py-24">
         <div className="mx-auto max-w-7xl px-6">
-          <div className="mx-auto max-w-2xl text-center">
+          <Reveal className="mx-auto max-w-2xl text-center">
             <p className="text-sm uppercase tracking-[0.3em] text-aqua">Why Tulasha</p>
             <h2 className="mt-3 font-display text-4xl text-ocean md:text-5xl">
               Nature's finest, refined by science.
             </h2>
-          </div>
+          </Reveal>
 
           <div className="mt-16 grid gap-6 md:grid-cols-4">
             {[
@@ -93,14 +98,49 @@ function Home() {
               { Icon: Leaf, title: "Bamboo Filtered", desc: "Cleaned by dense bamboo roots and volcanic rock." },
               { Icon: Droplets, title: "Mineral Rich", desc: "Naturally mineralised for a crisp, refreshing taste." },
               { Icon: ShieldCheck, title: "UV & Carbon", desc: "Microfiltration and UV treatment for absolute purity." },
-            ].map(({ Icon, title, desc }) => (
-              <div key={title} className="glass tilt-3d rounded-3xl p-6">
+            ].map(({ Icon, title, desc }, i) => (
+              <Reveal key={title} delay={i * 100} className="glass tilt-3d rounded-3xl p-6">
                 <div className="gradient-crystal mb-4 flex h-12 w-12 items-center justify-center rounded-2xl text-white shadow-crystal">
                   <Icon className="h-5 w-5" />
                 </div>
                 <h3 className="font-display text-xl text-ocean">{title}</h3>
                 <p className="mt-2 text-sm text-muted-foreground">{desc}</p>
-              </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* PRODUCTS PREVIEW */}
+      <section className="relative overflow-hidden bg-ice py-24">
+        <div className="pointer-events-none absolute -left-40 top-40 h-80 w-80 rounded-full bg-aqua/20 blur-3xl" />
+        <div className="mx-auto max-w-7xl px-6">
+          <Reveal className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-sm uppercase tracking-[0.3em] text-aqua">The Collection</p>
+              <h2 className="mt-2 font-display text-4xl text-ocean md:text-5xl">Every size, same purity.</h2>
+            </div>
+            <Link to="/products" className="btn-ghost-crystal inline-flex items-center gap-2">
+              Shop all <ArrowRight className="h-4 w-4" />
+            </Link>
+          </Reveal>
+
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
+            {PRODUCTS.slice(0, 6).map((p, i) => (
+              <Reveal
+                key={p.id}
+                variant="zoom"
+                delay={i * 90}
+                className="glass tilt-3d group relative flex flex-col items-center overflow-hidden rounded-3xl p-8"
+              >
+                <Link to="/products" className="flex flex-col items-center">
+                  <div className="absolute inset-x-6 top-6 h-40 rounded-full bg-aqua/20 blur-3xl transition-opacity group-hover:opacity-80" />
+                  <img src={productImage(p.id)} alt={p.name} className="relative z-10 h-56 w-auto object-contain" loading="lazy" width={400} height={500} />
+                  <h3 className="mt-6 font-display text-2xl text-ocean">{p.name}</h3>
+                  <p className="text-sm text-muted-foreground">{p.size} · {p.unit}</p>
+                  <div className="mt-3 font-display text-xl text-royal">KSh {p.price}</div>
+                </Link>
+              </Reveal>
             ))}
           </div>
         </div>
