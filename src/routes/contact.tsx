@@ -9,7 +9,7 @@ export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
       { title: "Contact — Tulasha Pure Spring Water" },
-      { name: "description", content: "Get in touch with Tulasha. Email tulasha@gmail.com or reach us in South Kinangop." },
+      { name: "description", content: "Get in touch with Tulasha. Email karanjafrancis091@gmail.com or reach us in South Kinangop." },
     ],
   }),
   component: Contact,
@@ -54,8 +54,8 @@ function Contact() {
             <h2 className="font-display text-3xl text-ocean">Contact Details</h2>
             <ul className="mt-6 space-y-5">
               {[
-                { Icon: Mail, label: "Email", value: "tulasha@gmail.com" },
-                { Icon: Phone, label: "Phone", value: "+254 700 000 000" },
+                { Icon: Mail, label: "Email", value: "karanjafrancis091@gmail.com" },
+                { Icon: Phone, label: "Phone", value: "+254 725 955 393" },
                 { Icon: MapPin, label: "Address", value: "P.O Box 246, South Kinangop, Kenya" },
               ].map(({ Icon, label, value }) => (
                 <li key={label} className="flex gap-4">

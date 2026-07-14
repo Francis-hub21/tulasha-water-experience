@@ -52,8 +52,8 @@ export function Footer() {
           <div>
             <h4 className="mb-4 font-display text-lg">Contact</h4>
             <ul className="space-y-3 text-sm text-white/70">
-              <li className="flex items-center gap-3"><Mail className="h-4 w-4 text-aqua" /> tulasha@gmail.com</li>
-              <li className="flex items-center gap-3"><Phone className="h-4 w-4 text-aqua" /> +254 700 000 000</li>
+              <li className="flex items-center gap-3"><Mail className="h-4 w-4 text-aqua" /> karanjafrancis091@gmail.com</li>
+              <li className="flex items-center gap-3"><Phone className="h-4 w-4 text-aqua" /> +254 725 955 393</li>
               <li className="flex items-start gap-3"><MapPin className="mt-0.5 h-4 w-4 text-aqua" /> P.O Box 246, South Kinangop, Kenya</li>
             </ul>
           </div>
