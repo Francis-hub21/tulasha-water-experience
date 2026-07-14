@@ -146,37 +146,6 @@ function Home() {
         </div>
       </section>
 
-      {/* PRODUCTS PREVIEW */}
-      <section className="relative overflow-hidden bg-ice py-24">
-        <div className="pointer-events-none absolute -left-40 top-40 h-80 w-80 rounded-full bg-aqua/20 blur-3xl" />
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="text-sm uppercase tracking-[0.3em] text-aqua">The Collection</p>
-              <h2 className="mt-2 font-display text-4xl text-ocean md:text-5xl">Every size, same purity.</h2>
-            </div>
-            <Link to="/products" className="btn-ghost-crystal inline-flex items-center gap-2">
-              Shop all <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {PRODUCTS.map((p) => (
-              <Link
-                key={p.id}
-                to="/products"
-                className="glass tilt-3d group relative flex flex-col items-center overflow-hidden rounded-3xl p-8"
-              >
-                <div className="absolute inset-x-6 top-6 h-40 rounded-full bg-aqua/20 blur-3xl transition-opacity group-hover:opacity-80" />
-                <img src={productImage(p.id)} alt={p.name} className="relative z-10 h-64 w-auto object-contain" loading="lazy" width={400} height={500} />
-                <h3 className="mt-6 font-display text-2xl text-ocean">{p.name}</h3>
-                <p className="text-sm text-muted-foreground">{p.size}</p>
-                <div className="mt-3 font-display text-xl text-royal">KSh {p.price}</div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* CTA */}
       <section className="relative overflow-hidden py-24">
