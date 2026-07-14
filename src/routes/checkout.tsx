@@ -1,9 +1,22 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { z } from "zod";
-import { CheckCircle2, MapPin, Phone, StickyNote, User } from "lucide-react";
+import {
+  CheckCircle2,
+  Coins,
+  CreditCard,
+  MapPin,
+  Phone,
+  Smartphone,
+  Sparkles,
+  StickyNote,
+  User,
+  Wallet,
+} from "lucide-react";
 import { useCart } from "@/lib/cart-context";
+import { useCoins, TIERS } from "@/lib/coins-context";
 import { productImage } from "@/components/tulasha/ProductImage";
+import { toast } from "sonner";
 
 export const Route = createFileRoute("/checkout")({
   head: () => ({
@@ -12,6 +25,8 @@ export const Route = createFileRoute("/checkout")({
   component: Checkout,
 });
 
+const MPESA_TILL = "0725955393";
+
 const schema = z.object({
   name: z.string().trim().min(2, "Please enter your full name").max(100),
   phone: z.string().trim().min(7, "Enter a valid phone number").max(20),
@@ -19,12 +34,22 @@ const schema = z.object({
   notes: z.string().trim().max(500).optional(),
 });
 
+type PayMethod = "mpesa" | "paypal" | "card";
+
 function Checkout() {
   const { items, subtotal, clear } = useCart();
+  const { coins, tier, earn, redeemMax, spend } = useCoins();
+
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [success, setSuccess] = useState(false);
+  const [success, setSuccess] = useState<{ earned: number; used: number; paid: number } | null>(null);
+  const [method, setMethod] = useState<PayMethod>("mpesa");
+  const [useCoinsDiscount, setUseCoinsDiscount] = useState(true);
 
   const empty = items.length === 0;
+  const { discount, coinsUsed } = useCoinsDiscount
+    ? redeemMax(subtotal)
+    : { discount: 0, coinsUsed: 0 };
+  const total = Math.max(0, subtotal - discount);
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -37,7 +62,9 @@ function Checkout() {
       return;
     }
     setErrors({});
-    setSuccess(true);
+    if (coinsUsed > 0) spend(coinsUsed);
+    const earned = earn(total);
+    setSuccess({ earned, used: coinsUsed, paid: total });
     clear();
   };
 
@@ -52,6 +79,23 @@ function Checkout() {
           <p className="mt-3 text-muted-foreground">
             Thank you for choosing Tulasha. We've received your order and will contact you shortly to confirm delivery.
           </p>
+          <div className="mt-6 grid grid-cols-2 gap-3">
+            <div className="rounded-2xl bg-ice p-4">
+              <div className="text-xs uppercase tracking-widest text-muted-foreground">Paid</div>
+              <div className="font-display text-2xl text-royal">KSh {success.paid}</div>
+            </div>
+            <div className="rounded-2xl bg-ice p-4">
+              <div className="flex items-center justify-center gap-1 text-xs uppercase tracking-widest text-muted-foreground">
+                <Coins className="h-3 w-3" /> Coins earned
+              </div>
+              <div className="font-display text-2xl text-royal">+{success.earned}</div>
+            </div>
+          </div>
+          {success.used > 0 && (
+            <p className="mt-3 text-xs text-muted-foreground">
+              Redeemed {success.used} coins for KSh {subtotal - success.paid} off.
+            </p>
+          )}
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link to="/" className="btn-crystal">Back to Home</Link>
             <Link to="/products" className="btn-ghost-crystal">Order More</Link>
@@ -74,7 +118,7 @@ function Checkout() {
             <Link to="/products" className="btn-crystal mt-6 inline-flex">Shop Products</Link>
           </div>
         ) : (
-          <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_380px]">
+          <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_400px]">
             <form onSubmit={handleSubmit} className="glass rounded-3xl p-6 md:p-8">
               <div className="grid gap-5">
                 <Field icon={<User className="h-4 w-4" />} label="Full Name" name="name" error={errors.name} placeholder="Your full name" />
@@ -86,44 +130,216 @@ function Checkout() {
                   </label>
                   <textarea
                     name="notes"
-                    rows={4}
+                    rows={3}
                     placeholder="Landmarks, gate access, preferred time..."
                     className="w-full rounded-2xl border border-input bg-white/60 px-4 py-3 text-sm outline-none focus:border-aqua focus:ring-2 focus:ring-aqua/30"
                   />
                 </div>
               </div>
+
+              {/* PAYMENT METHOD */}
+              <div className="mt-8">
+                <h3 className="font-display text-xl text-ocean">Payment Method</h3>
+                <div className="mt-4 grid gap-3 sm:grid-cols-3">
+                  <PayOption
+                    active={method === "mpesa"}
+                    onClick={() => setMethod("mpesa")}
+                    icon={<Smartphone className="h-5 w-5" />}
+                    label="M-Pesa"
+                    hint="Kenya"
+                  />
+                  <PayOption
+                    active={method === "paypal"}
+                    onClick={() => setMethod("paypal")}
+                    icon={<Wallet className="h-5 w-5" />}
+                    label="PayPal"
+                    hint="Global"
+                  />
+                  <PayOption
+                    active={method === "card"}
+                    onClick={() => setMethod("card")}
+                    icon={<CreditCard className="h-5 w-5" />}
+                    label="Credit Card"
+                    hint="Visa / Mastercard"
+                  />
+                </div>
+
+                <div className="mt-5 rounded-2xl border border-ice bg-white/70 p-5 text-sm text-ocean/90">
+                  {method === "mpesa" && (
+                    <div className="space-y-2">
+                      <p className="font-medium text-ocean">Pay via M-Pesa</p>
+                      <ol className="ml-4 list-decimal space-y-1 text-muted-foreground">
+                        <li>Go to <b>M-PESA → Send Money</b>.</li>
+                        <li>
+                          Enter number{" "}
+                          <button
+                            type="button"
+                            onClick={() => {
+                              navigator.clipboard?.writeText(MPESA_TILL);
+                              toast.success("M-Pesa number copied");
+                            }}
+                            className="rounded-full bg-royal px-3 py-1 font-mono text-xs text-white hover:opacity-90"
+                          >
+                            {MPESA_TILL} · copy
+                          </button>
+                        </li>
+                        <li>Amount: <span className="font-display text-royal">KSh {total}</span></li>
+                        <li>Use your order phone as reference, then place order.</li>
+                      </ol>
+                    </div>
+                  )}
+                  {method === "paypal" && (
+                    <div className="space-y-2">
+                      <p className="font-medium text-ocean">Pay via PayPal</p>
+                      <p className="text-muted-foreground">
+                        After placing your order, you'll be redirected to PayPal to complete the KSh {total} payment securely.
+                      </p>
+                    </div>
+                  )}
+                  {method === "card" && (
+                    <div className="grid gap-3">
+                      <p className="font-medium text-ocean">Card Details</p>
+                      <input placeholder="Card number" inputMode="numeric" className="rounded-xl border border-input bg-white/80 px-3 py-2 text-sm outline-none focus:border-aqua focus:ring-2 focus:ring-aqua/30" />
+                      <div className="grid grid-cols-2 gap-3">
+                        <input placeholder="MM / YY" className="rounded-xl border border-input bg-white/80 px-3 py-2 text-sm outline-none focus:border-aqua focus:ring-2 focus:ring-aqua/30" />
+                        <input placeholder="CVC" inputMode="numeric" className="rounded-xl border border-input bg-white/80 px-3 py-2 text-sm outline-none focus:border-aqua focus:ring-2 focus:ring-aqua/30" />
+                      </div>
+                      <p className="text-xs text-muted-foreground">Processed securely. We never store card details.</p>
+                    </div>
+                  )}
+                </div>
+              </div>
+
               <button type="submit" className="btn-crystal mt-8 flex w-full justify-center">
-                Place Order — KSh {subtotal}
+                Place Order — KSh {total}
               </button>
             </form>
 
-            <aside className="glass h-fit rounded-3xl p-6">
-              <h2 className="font-display text-2xl text-ocean">Order Summary</h2>
-              <div className="mt-6 flex flex-col gap-3">
-                {items.map((i) => (
-                  <div key={i.id} className="flex items-center gap-3">
-                    <img src={productImage(i.id)} alt="" className="h-14 w-14 shrink-0 object-contain" loading="lazy" width={100} height={100} />
-                    <div className="min-w-0 flex-1">
-                      <div className="truncate text-sm font-medium text-ocean">{i.name}</div>
-                      <div className="text-xs text-muted-foreground">× {i.quantity}</div>
+            <aside className="flex flex-col gap-6">
+              {/* COINS PANEL */}
+              <div className="glass rounded-3xl p-6">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <div className="gradient-crystal flex h-10 w-10 items-center justify-center rounded-2xl text-white shadow-crystal">
+                      <Coins className="h-4 w-4" />
                     </div>
-                    <div className="text-sm font-semibold text-royal">KSh {i.price * i.quantity}</div>
+                    <div>
+                      <div className="text-xs uppercase tracking-widest text-muted-foreground">Tulasha Coins</div>
+                      <div className="font-display text-2xl text-royal">{coins}</div>
+                    </div>
                   </div>
-                ))}
+                  <span
+                    className="rounded-full px-3 py-1 text-xs font-semibold text-white shadow"
+                    style={{ background: tier.color }}
+                  >
+                    {tier.name} · {tier.discountPct}%
+                  </span>
+                </div>
+
+                <div className="mt-4 text-xs text-muted-foreground">
+                  Loyalty saturation: higher balance, smaller discount rate.
+                </div>
+                <div className="mt-3 grid grid-cols-4 gap-1 text-center text-[10px]">
+                  {TIERS.map((t) => (
+                    <div
+                      key={t.name}
+                      className={`rounded-lg px-1 py-1 ${
+                        t.name === tier.name ? "bg-royal text-white" : "bg-ice text-ocean/70"
+                      }`}
+                    >
+                      <div className="font-semibold">{t.name}</div>
+                      <div>{t.discountPct}%</div>
+                    </div>
+                  ))}
+                </div>
+
+                {discount > 0 || coinsUsed > 0 ? (
+                  <label className="mt-4 flex items-start gap-3 rounded-2xl bg-ice p-3 text-sm">
+                    <input
+                      type="checkbox"
+                      checked={useCoinsDiscount}
+                      onChange={(e) => setUseCoinsDiscount(e.target.checked)}
+                      className="mt-1 h-4 w-4 accent-royal"
+                    />
+                    <div>
+                      <div className="font-medium text-ocean">Redeem {coinsUsed} coins for KSh {discount} off</div>
+                      <div className="text-xs text-muted-foreground">Applied at {tier.discountPct}% tier cap.</div>
+                    </div>
+                  </label>
+                ) : (
+                  <p className="mt-4 flex items-center gap-2 text-xs text-muted-foreground">
+                    <Sparkles className="h-3 w-3 text-aqua" />
+                    Earn 1 coin per KSh 50 spent. Redeem from 20 coins.
+                  </p>
+                )}
               </div>
-              <div className="my-6 h-px bg-border" />
-              <div className="flex items-baseline justify-between">
-                <span className="font-display text-lg text-ocean">Total</span>
-                <span className="font-display text-2xl text-royal">KSh {subtotal}</span>
+
+              {/* ORDER SUMMARY */}
+              <div className="glass h-fit rounded-3xl p-6">
+                <h2 className="font-display text-2xl text-ocean">Order Summary</h2>
+                <div className="mt-6 flex flex-col gap-3">
+                  {items.map((i) => (
+                    <div key={i.id} className="flex items-center gap-3">
+                      <img src={productImage(i.id)} alt="" className="h-14 w-14 shrink-0 object-contain" loading="lazy" width={100} height={100} />
+                      <div className="min-w-0 flex-1">
+                        <div className="truncate text-sm font-medium text-ocean">{i.name}</div>
+                        <div className="text-xs text-muted-foreground">× {i.quantity}</div>
+                      </div>
+                      <div className="text-sm font-semibold text-royal">KSh {i.price * i.quantity}</div>
+                    </div>
+                  ))}
+                </div>
+                <div className="my-5 h-px bg-border" />
+                <div className="space-y-1 text-sm">
+                  <Row label="Subtotal" value={`KSh ${subtotal}`} />
+                  {discount > 0 && (
+                    <Row label={`Coins discount (${tier.discountPct}%)`} value={`− KSh ${discount}`} accent />
+                  )}
+                </div>
+                <div className="mt-4 flex items-baseline justify-between">
+                  <span className="font-display text-lg text-ocean">Total</span>
+                  <span className="font-display text-2xl text-royal">KSh {total}</span>
+                </div>
+                <p className="mt-4 text-xs text-muted-foreground">
+                  You'll earn <b>{Math.floor(total / 50)}</b> coins on this order.
+                </p>
               </div>
-              <p className="mt-4 text-xs text-muted-foreground">
-                We'll call you to confirm delivery details after your order is placed.
-              </p>
             </aside>
           </div>
         )}
       </div>
     </section>
+  );
+}
+
+function Row({ label, value, accent }: { label: string; value: string; accent?: boolean }) {
+  return (
+    <div className="flex justify-between">
+      <span className="text-muted-foreground">{label}</span>
+      <span className={accent ? "font-medium text-royal" : "text-ocean"}>{value}</span>
+    </div>
+  );
+}
+
+function PayOption({
+  active, onClick, icon, label, hint,
+}: { active: boolean; onClick: () => void; icon: React.ReactNode; label: string; hint: string }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={`group flex flex-col items-start gap-1 rounded-2xl border p-4 text-left transition-all ${
+        active
+          ? "border-royal bg-white shadow-crystal"
+          : "border-ice bg-white/60 hover:border-aqua"
+      }`}
+    >
+      <div className={`flex h-9 w-9 items-center justify-center rounded-xl ${active ? "gradient-crystal text-white" : "bg-ice text-ocean"}`}>
+        {icon}
+      </div>
+      <div className="mt-1 text-sm font-semibold text-ocean">{label}</div>
+      <div className="text-[11px] text-muted-foreground">{hint}</div>
+    </button>
   );
 }
 

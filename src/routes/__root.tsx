@@ -13,6 +13,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { CartProvider } from "@/lib/cart-context";
 import { ReviewsProvider } from "@/lib/reviews-store";
+import { CoinsProvider } from "@/lib/coins-context";
 import { Navbar } from "@/components/tulasha/Navbar";
 import { Footer } from "@/components/tulasha/Footer";
 import { Toaster } from "@/components/ui/sonner";
@@ -110,14 +111,16 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <CartProvider>
-        <ReviewsProvider>
-          <Navbar />
-          <main className="min-h-screen pt-20">
-            <Outlet />
-          </main>
-          <Footer />
-          <Toaster />
-        </ReviewsProvider>
+        <CoinsProvider>
+          <ReviewsProvider>
+            <Navbar />
+            <main className="min-h-screen pt-20">
+              <Outlet />
+            </main>
+            <Footer />
+            <Toaster />
+          </ReviewsProvider>
+        </CoinsProvider>
       </CartProvider>
     </QueryClientProvider>
   );
