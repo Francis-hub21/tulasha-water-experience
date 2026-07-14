@@ -198,3 +198,43 @@
   transform-style: preserve-3d;
   &:hover { transform: perspective(1000px) rotateX(6deg) rotateY(-6deg) translateY(-8px); }
 }
+
+/* ---------- Scroll reveal ---------- */
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(40px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes reveal-zoom {
+  from { opacity: 0; transform: scale(1.08); filter: blur(8px); }
+  to   { opacity: 1; transform: scale(1); filter: blur(0); }
+}
+@keyframes hero-drop {
+  0%   { opacity: 0; transform: translateY(-60px) scale(0.9); filter: blur(12px); }
+  60%  { opacity: 1; transform: translateY(10px) scale(1.02); filter: blur(0); }
+  100% { transform: translateY(0) scale(1); }
+}
+@keyframes word-rise {
+  from { opacity: 0; transform: translateY(60%) rotate(4deg); }
+  to   { opacity: 1; transform: translateY(0) rotate(0); }
+}
+
+@utility reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.9s cubic-bezier(.2,.8,.2,1), transform 0.9s cubic-bezier(.2,.8,.2,1);
+  &.in-view { opacity: 1; transform: translateY(0); }
+}
+@utility reveal-zoom {
+  opacity: 0;
+  transform: scale(1.06);
+  filter: blur(6px);
+  transition: opacity 1s ease-out, transform 1.2s cubic-bezier(.2,.8,.2,1), filter 0.8s ease-out;
+  &.in-view { opacity: 1; transform: scale(1); filter: blur(0); }
+}
+@utility hero-drop {
+  animation: hero-drop 1.4s cubic-bezier(.2,.8,.2,1) both;
+}
+@utility word-rise {
+  display: inline-block;
+  animation: word-rise 0.9s cubic-bezier(.2,.8,.2,1) both;
+}
