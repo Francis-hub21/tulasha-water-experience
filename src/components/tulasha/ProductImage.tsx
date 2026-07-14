@@ -3,9 +3,15 @@ import bottle1l from "@/assets/product-1l.png";
 import bottle5l from "@/assets/product-5l.png";
 
 const map: Record<string, string> = {
+  "tulasha-350ml": bottle500,
   "tulasha-500ml": bottle500,
   "tulasha-1l": bottle1l,
+  "tulasha-1.5l": bottle1l,
   "tulasha-5l": bottle5l,
+  "tulasha-10l": bottle5l,
+  "tulasha-20l": bottle5l,
+  "refill-18-9l": bottle5l,
+  "refill-10l": bottle5l,
 };
 
 export function productImage(id: string): string {

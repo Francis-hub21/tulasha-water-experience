@@ -1,10 +1,14 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
+export type ProductCategory = "bottled" | "refill";
+
 export type Product = {
   id: string;
   name: string;
   size: string;
   price: number;
+  unit: string;
+  category: ProductCategory;
   description: string;
   image: string;
 };
@@ -23,7 +27,7 @@ type CartContextValue = {
 };
 
 const CartContext = createContext<CartContextValue | null>(null);
-const STORAGE_KEY = "tulasha_cart_v1";
+const STORAGE_KEY = "tulasha_cart_v2";
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
@@ -74,28 +78,96 @@ export function useCart() {
 }
 
 export const PRODUCTS: Product[] = [
+  // BOTTLED — packs & pieces
+  {
+    id: "tulasha-350ml",
+    name: "Tulasha 350ml",
+    size: "350 ml",
+    price: 350,
+    unit: "per pack",
+    category: "bottled",
+    description: "Pocket-sized purity — perfect for meetings, kids' lunches and travel.",
+    image: "",
+  },
   {
     id: "tulasha-500ml",
     name: "Tulasha 500ml",
     size: "500 ml",
-    price: 50,
-    description: "Perfectly portable. Crisp, refreshing spring water for on-the-go moments.",
+    price: 400,
+    unit: "per pack",
+    category: "bottled",
+    description: "Perfectly portable. Crisp spring water for on-the-go moments.",
     image: "",
   },
   {
     id: "tulasha-1l",
     name: "Tulasha 1 Litre",
     size: "1 L",
-    price: 100,
+    price: 400,
+    unit: "per pack",
+    category: "bottled",
     description: "Everyday hydration, naturally purified through bamboo and volcanic rock.",
+    image: "",
+  },
+  {
+    id: "tulasha-1.5l",
+    name: "Tulasha 1.5 Litre",
+    size: "1.5 L",
+    price: 500,
+    unit: "per pack",
+    category: "bottled",
+    description: "The desk companion — more sips, same crystalline taste.",
     image: "",
   },
   {
     id: "tulasha-5l",
     name: "Tulasha 5 Litre",
     size: "5 L",
-    price: 350,
+    price: 450,
+    unit: "per pack",
+    category: "bottled",
     description: "Family size. Premium spring water for your home, sealed at the source.",
+    image: "",
+  },
+  {
+    id: "tulasha-10l",
+    name: "Tulasha 10 Litre",
+    size: "10 L",
+    price: 250,
+    unit: "per piece",
+    category: "bottled",
+    description: "The home & office essential — pure spring water in a value size.",
+    image: "",
+  },
+  {
+    id: "tulasha-20l",
+    name: "Tulasha 20 Litre",
+    size: "20 L",
+    price: 500,
+    unit: "per piece",
+    category: "bottled",
+    description: "Bulk purity for households and businesses that never run dry.",
+    image: "",
+  },
+  // REFILL
+  {
+    id: "refill-18-9l",
+    name: "Refill 18.9 Litres",
+    size: "18.9 L",
+    price: 200,
+    unit: "refill",
+    category: "refill",
+    description: "Bring back your dispenser bottle — we'll fill it with pure Tulasha spring water.",
+    image: "",
+  },
+  {
+    id: "refill-10l",
+    name: "Refill 10 Litres",
+    size: "10 L",
+    price: 100,
+    unit: "refill",
+    category: "refill",
+    description: "Eco-friendly, wallet-friendly. Refill your empty 10L bottle.",
     image: "",
   },
 ];
