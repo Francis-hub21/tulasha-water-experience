@@ -4,19 +4,19 @@ import { z } from "zod";
 import {
   CheckCircle2,
   Coins,
-  CreditCard,
   MapPin,
   Phone,
-  Smartphone,
   Sparkles,
   StickyNote,
   User,
-  Wallet,
 } from "lucide-react";
 import { useCart } from "@/lib/cart-context";
 import { useCoins, TIERS } from "@/lib/coins-context";
 import { productImage } from "@/components/tulasha/ProductImage";
 import { toast } from "sonner";
+import mpesaLogo from "@/assets/mpesa-logo.png.asset.json";
+import paypalLogo from "@/assets/paypal-logo.png.asset.json";
+import cardLogo from "@/assets/mastercard-logo.png.asset.json";
 
 export const Route = createFileRoute("/checkout")({
   head: () => ({
@@ -144,21 +144,21 @@ function Checkout() {
                   <PayOption
                     active={method === "mpesa"}
                     onClick={() => setMethod("mpesa")}
-                    icon={<Smartphone className="h-5 w-5" />}
+                    logo={mpesaLogo.url}
                     label="M-Pesa"
                     hint="Kenya"
                   />
                   <PayOption
                     active={method === "paypal"}
                     onClick={() => setMethod("paypal")}
-                    icon={<Wallet className="h-5 w-5" />}
+                    logo={paypalLogo.url}
                     label="PayPal"
                     hint="Global"
                   />
                   <PayOption
                     active={method === "card"}
                     onClick={() => setMethod("card")}
-                    icon={<CreditCard className="h-5 w-5" />}
+                    logo={cardLogo.url}
                     label="Credit Card"
                     hint="Visa / Mastercard"
                   />
@@ -322,8 +322,8 @@ function Row({ label, value, accent }: { label: string; value: string; accent?: 
 }
 
 function PayOption({
-  active, onClick, icon, label, hint,
-}: { active: boolean; onClick: () => void; icon: React.ReactNode; label: string; hint: string }) {
+  active, onClick, logo, label, hint,
+}: { active: boolean; onClick: () => void; logo: string; label: string; hint: string }) {
   return (
     <button
       type="button"
@@ -334,8 +334,8 @@ function PayOption({
           : "border-ice bg-white/60 hover:border-aqua"
       }`}
     >
-      <div className={`flex h-9 w-9 items-center justify-center rounded-xl ${active ? "gradient-crystal text-white" : "bg-ice text-ocean"}`}>
-        {icon}
+      <div className={`flex h-12 w-16 items-center justify-center rounded-xl bg-white p-1.5 ${active ? "shadow-crystal" : ""}`}>
+        <img src={logo} alt={label} className="max-h-full max-w-full object-contain" />
       </div>
       <div className="mt-1 text-sm font-semibold text-ocean">{label}</div>
       <div className="text-[11px] text-muted-foreground">{hint}</div>

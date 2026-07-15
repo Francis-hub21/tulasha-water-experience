@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Droplets, Leaf, Mountain, ShieldCheck, Sparkles } from "lucide-react";
-import bottleAsset from "@/assets/tulasha-bottle-hero-transparent.png.asset.json";
+import bottleAsset from "@/assets/tulasha-hero-logo.webp.asset.json";
 const bottle = bottleAsset.url;
 import { Bubbles, Ripple, WaveDivider } from "@/components/tulasha/WaterBackground";
 import { PRODUCTS } from "@/lib/cart-context";
