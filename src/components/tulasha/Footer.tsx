@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Facebook, Instagram, Mail, MapPin, Phone, Twitter } from "lucide-react";
-import { TulashaLogo } from "./Logo";
 import { WaveDivider } from "./WaterBackground";
+import footerBottleAsset from "@/assets/tulasha-splash-bottle.png.asset.json";
 
 export function Footer() {
   return (
@@ -10,8 +10,13 @@ export function Footer() {
       <div className="gradient-royal">
         <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 md:grid-cols-4">
           <div>
-            <div className="mb-4 inline-block">
-              <TulashaLogo variant="full" size="h-28" />
+            <div className="relative mb-4 flex h-56 items-end justify-center">
+              <div className="pointer-events-none absolute bottom-2 h-6 w-40 rounded-[50%] bg-black/40 blur-xl animate-shadow-pulse" />
+              <img
+                src={footerBottleAsset.url}
+                alt="Tulasha bottle"
+                className="relative z-10 h-56 w-auto object-contain drop-shadow-[0_20px_35px_rgba(0,0,0,0.45)] animate-bottle-float"
+              />
             </div>
             <p className="text-sm text-white/70">
               Pure spring water from the Aberdare Forest. Naturally purified, mineralised by nature, delivered with care.
