@@ -10,8 +10,8 @@ export function Footer() {
       <div className="gradient-royal">
         <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 md:grid-cols-4">
           <div>
-            <div className="mb-4 rounded-2xl bg-white/95 p-4 shadow-crystal inline-block">
-              <TulashaLogo variant="full" size="h-24" />
+            <div className="mb-4 inline-block">
+              <TulashaLogo variant="full" size="h-28" />
             </div>
             <p className="text-sm text-white/70">
               Pure spring water from the Aberdare Forest. Naturally purified, mineralised by nature, delivered with care.

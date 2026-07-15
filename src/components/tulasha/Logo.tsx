@@ -1,5 +1,5 @@
 import logo from "@/assets/tulasha-logo.png";
-import brandLogoAsset from "@/assets/tulasha-brand-logo.png.asset.json";
+import brandLogoAsset from "@/assets/tulasha-brand-logo-transparent.png.asset.json";
 
 export function TulashaLogo({
   className = "",

@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Droplets, Leaf, Mountain, ShieldCheck, Sparkles } from "lucide-react";
-import bottleAsset from "@/assets/tulasha-bottle-hero.png.asset.json";
+import bottleAsset from "@/assets/tulasha-bottle-hero-transparent.png.asset.json";
 const bottle = bottleAsset.url;
 import { Bubbles, Ripple, WaveDivider } from "@/components/tulasha/WaterBackground";
 import { PRODUCTS } from "@/lib/cart-context";
@@ -67,15 +67,14 @@ function Home() {
           <div className="relative flex items-center justify-center">
             <Ripple className="h-80 w-80 md:h-96 md:w-96" />
             <div
-              className="pointer-events-none absolute h-96 w-96 rounded-full opacity-60 blur-3xl md:h-[520px] md:w-[520px]"
-              style={{ background: "radial-gradient(circle, var(--aqua), transparent 70%)" }}
+              className="pointer-events-none absolute bottom-6 h-16 w-64 rounded-[50%] bg-ocean/25 blur-2xl animate-shadow-pulse"
             />
             <img
               src={bottle}
               alt="Tulasha premium bottled spring water"
               width={520}
               height={780}
-              className="relative z-10 max-h-[560px] w-auto drop-shadow-[0_40px_60px_rgba(30,58,138,0.35)] animate-float hero-drop"
+              className="relative z-10 max-h-[600px] w-auto drop-shadow-[0_30px_45px_rgba(30,58,138,0.45)] animate-bottle-float hero-drop"
             />
           </div>
         </div>
