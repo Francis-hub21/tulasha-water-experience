@@ -1,6 +1,8 @@
-import bottle500 from "@/assets/product-500ml.png";
+import bottle500Asset from "@/assets/tulasha-500ml-bottle.png.asset.json";
 import bottle1l from "@/assets/product-1l.png";
 import bottle5l from "@/assets/product-5l.png";
+
+const bottle500 = bottle500Asset.url;
 
 const map: Record<string, string> = {
   "tulasha-350ml": bottle500,
