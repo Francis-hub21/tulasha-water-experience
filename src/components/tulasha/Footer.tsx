@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Facebook, Instagram, Mail, MapPin, Phone, Twitter } from "lucide-react";
 import { WaveDivider } from "./WaterBackground";
-import footerBottleAsset from "@/assets/tulasha-splash-bottle.png.asset.json";
+import footerLogoAsset from "@/assets/tulasha-brand-logo-transparent.png.asset.json";
 
 export function Footer() {
   return (
@@ -10,12 +10,12 @@ export function Footer() {
       <div className="gradient-royal">
         <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 md:grid-cols-4">
           <div>
-            <div className="relative mb-4 flex h-56 items-end justify-center">
-              <div className="pointer-events-none absolute bottom-2 h-6 w-40 rounded-[50%] bg-black/40 blur-xl animate-shadow-pulse" />
+            <div className="relative mb-4 flex h-56 items-center justify-center">
+              <div className="pointer-events-none absolute bottom-4 h-8 w-48 rounded-[50%] bg-black/40 blur-xl animate-shadow-pulse" />
               <img
-                src={footerBottleAsset.url}
-                alt="Tulasha bottle"
-                className="relative z-10 h-56 w-auto object-contain drop-shadow-[0_20px_35px_rgba(0,0,0,0.45)] animate-bottle-float"
+                src={footerLogoAsset.url}
+                alt="Tulasha logo"
+                className="relative z-10 h-44 w-auto object-contain drop-shadow-[0_20px_35px_rgba(0,0,0,0.45)] animate-bottle-float"
               />
             </div>
             <p className="text-sm text-white/70">
