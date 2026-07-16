@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Facebook, Instagram, Mail, MapPin, Phone, Twitter } from "lucide-react";
 import { WaveDivider } from "./WaterBackground";
-import footerBottleAsset from "@/assets/tulasha-splash-bottle.png.asset.json";
+import footerLogoAsset from "@/assets/tulasha-brand-logo-transparent.png.asset.json";
 
 export function Footer() {
   return (
