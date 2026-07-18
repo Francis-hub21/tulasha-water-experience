@@ -75,9 +75,6 @@ export function Footer() {
               <li className="flex items-start gap-3"><MapPin className="mt-0.5 h-4 w-4 text-aqua" /> P.O Box 246, South Kinangop, Kenya</li>
             </ul>
           </div>
-              <li className="flex items-start gap-3"><MapPin className="mt-0.5 h-4 w-4 text-aqua" /> P.O Box 246, South Kinangop, Kenya</li>
-            </ul>
-          </div>
 
           <div>
             <h4 className="mb-4 font-display text-lg">Newsletter</h4>
