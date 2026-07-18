@@ -228,3 +228,48 @@ function Home() {
     </>
   );
 }
+
+function PricingCard({
+  title, price, period, bullets, cta, to, highlight,
+}: {
+  title: string; price: string; period?: string; bullets: string[]; cta: string; to: string; highlight?: boolean;
+}) {
+  return (
+    <Reveal>
+      <div
+        className={`relative flex h-full flex-col rounded-3xl p-8 transition-transform hover:-translate-y-1 ${
+          highlight
+            ? "gradient-royal text-white shadow-crystal"
+            : "glass border border-ice text-ocean"
+        }`}
+      >
+        {highlight && (
+          <span className="absolute -top-3 left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-full bg-aqua px-4 py-1 text-xs font-semibold text-ocean shadow">
+            <Star className="h-3 w-3" /> Most Popular
+          </span>
+        )}
+        <h3 className={`font-display text-2xl ${highlight ? "text-white" : "text-ocean"}`}>{title}</h3>
+        <div className="mt-4 flex items-baseline gap-1">
+          <span className={`font-display text-4xl ${highlight ? "text-white" : "text-royal"}`}>{price}</span>
+          {period && <span className={highlight ? "text-white/70" : "text-muted-foreground"}>{period}</span>}
+        </div>
+        <ul className="mt-6 flex-1 space-y-3 text-sm">
+          {bullets.map((b) => (
+            <li key={b} className="flex items-start gap-2">
+              <Check className={`mt-0.5 h-4 w-4 shrink-0 ${highlight ? "text-aqua" : "text-royal"}`} />
+              <span className={highlight ? "text-white/90" : "text-ocean/80"}>{b}</span>
+            </li>
+          ))}
+        </ul>
+        <Link
+          to={to}
+          className={`mt-8 inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-transform hover:scale-105 ${
+            highlight ? "bg-white text-royal" : "bg-royal text-white"
+          }`}
+        >
+          {cta} <ArrowRight className="h-4 w-4" />
+        </Link>
+      </div>
+    </Reveal>
+  );
+}
