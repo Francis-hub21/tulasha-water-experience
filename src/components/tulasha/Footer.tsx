@@ -8,7 +8,7 @@ export function Footer() {
     <footer className="relative mt-24 text-white">
       <WaveDivider color="var(--deep)" />
       <div className="gradient-royal">
-        <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 md:grid-cols-4">
+        <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 md:grid-cols-5">
           <div>
             <div className="relative mb-4 flex h-56 items-center justify-center">
               <div className="pointer-events-none absolute bottom-4 h-8 w-48 rounded-[50%] bg-black/40 blur-xl animate-shadow-pulse" />
@@ -51,6 +51,19 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="mb-4 font-display text-lg">Service Areas</h4>
+            <ul className="space-y-2 text-sm text-white/70">
+              <li>
+                <Link to="/water-delivery-naivasha" className="transition-colors hover:text-aqua">
+                  Water Delivery in Naivasha
+                </Link>
+              </li>
+              <li className="text-white/50">Nairobi · coming soon</li>
+              <li className="text-white/50">Nakuru · coming soon</li>
             </ul>
           </div>
 
