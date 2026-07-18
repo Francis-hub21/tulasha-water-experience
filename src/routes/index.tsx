@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Droplets, Leaf, Mountain, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowRight, Check, Droplets, Leaf, Mountain, ShieldCheck, Sparkles, Star } from "lucide-react";
 import bottle from "@/assets/tulasha-hero-bottle.png";
 import { Bubbles, Ripple, WaveDivider } from "@/components/tulasha/WaterBackground";
 import { PRODUCTS } from "@/lib/cart-context";
@@ -9,8 +9,8 @@ import { Reveal } from "@/components/tulasha/Reveal";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Tulasha — Drink Tulasha, Live Healthy, Live Better." },
-      { name: "description", content: "Premium bottled spring water from the Aberdare Forest. Order Tulasha for pure, mineral-rich hydration." },
+      { title: "Tulasha Water | Clean Drinking Water Delivery & Bulk Supplier" },
+      { name: "description", content: "Experience premium, naturally filtered spring water from the Aberdares. Fast bottled water delivery and bulk supply plans for homes and offices. Order today!" },
     ],
   }),
   component: Home,
@@ -19,6 +19,24 @@ export const Route = createFileRoute("/")({
 function Home() {
   return (
     <>
+      {/* TOP CTA BANNER */}
+      <div className="gradient-royal border-b border-white/10">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-6 py-3 text-white">
+          <p className="text-sm">
+            <Sparkles className="mr-2 inline h-4 w-4 text-aqua" />
+            Free delivery on your first order — pure spring water at your door.
+          </p>
+          <div className="flex gap-2">
+            <Link to="/checkout" className="rounded-full bg-white px-5 py-2 text-sm font-semibold text-royal transition-transform hover:scale-105">
+              Order Now
+            </Link>
+            <Link to="/products" className="rounded-full border border-white/40 px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/10">
+              Subscribe
+            </Link>
+          </div>
+        </div>
+      </div>
+
       {/* HERO */}
       <section className="gradient-hero relative overflow-hidden">
         <Bubbles count={18} />
@@ -30,14 +48,13 @@ function Home() {
               <Sparkles className="h-3.5 w-3.5 text-aqua" />
               Sourced from the Aberdare Forest
             </span>
-            <h1 className="font-display text-5xl leading-[1.05] text-ocean md:text-7xl">
-              <span className="word-rise" style={{ animationDelay: "0.1s" }}>Purity,&nbsp;</span>
-              <span className="word-rise text-gradient-royal" style={{ animationDelay: "0.3s" }}>bottled</span>
-              <span className="word-rise" style={{ animationDelay: "0.5s" }}>&nbsp;at the source.</span>
+            <h1 className="font-display text-5xl leading-[1.05] text-ocean md:text-6xl">
+              <span className="word-rise" style={{ animationDelay: "0.1s" }}>Pure Drinking Water Delivery&nbsp;</span>
+              <span className="word-rise text-gradient-royal" style={{ animationDelay: "0.3s" }}>| Sourced from the Aberdare Forest</span>
             </h1>
             <Reveal delay={400}>
               <p className="mt-6 max-w-lg text-lg text-muted-foreground">
-                Drink Tulasha, Live Healthy, Live Better. Naturally filtered through bamboo roots and volcanic rock — mineralised by nature herself.
+                Drink Tulasha, Live Healthy, Live Better. Naturally filtered through bamboo roots and volcanic rock — mineralised by nature herself. Get reliable bottled water delivery straight to your home or office.
               </p>
             </Reveal>
             <Reveal delay={550} className="mt-8 flex flex-wrap gap-3">
@@ -45,7 +62,7 @@ function Home() {
                 Order Now <ArrowRight className="h-4 w-4" />
               </Link>
               <Link to="/products" className="btn-ghost-crystal inline-flex items-center gap-2">
-                View Products
+                Subscribe
               </Link>
             </Reveal>
 
@@ -80,6 +97,49 @@ function Home() {
 
         <WaveDivider color="white" />
       </section>
+
+      {/* PRICING PLANS */}
+      <section className="bg-white py-24">
+        <div className="mx-auto max-w-7xl px-6">
+          <Reveal className="mx-auto max-w-2xl text-center">
+            <p className="text-sm uppercase tracking-[0.3em] text-aqua">Delivery Plans</p>
+            <h2 className="mt-3 font-display text-4xl text-ocean md:text-5xl">
+              Choose the plan that fits your life.
+            </h2>
+            <p className="mt-4 text-muted-foreground">
+              Flexible bottled water delivery for homes, offices, and events across Kenya.
+            </p>
+          </Reveal>
+
+          <div className="mt-16 grid gap-6 md:grid-cols-3">
+            <PricingCard
+              title="Home Plan"
+              price="KSh X,XXX"
+              period="/ month"
+              bullets={["Recurring monthly delivery", "Free dispenser setup", "Perfect for families"]}
+              cta="Subscribe Now"
+              to="/checkout"
+            />
+            <PricingCard
+              title="Office & Corporate"
+              price="KSh X,XXX"
+              period="/ month"
+              bullets={["Premium multi-gallon supply", "Scheduled weekly restocking", "Dedicated account manager"]}
+              cta="Start Free Trial"
+              to="/contact"
+              highlight
+            />
+            <PricingCard
+              title="Bulk & Event Supply"
+              price="Custom Pricing"
+              bullets={["Large private events", "Commercial & construction sites", "Custom branded bottles"]}
+              cta="Get a Quote"
+              to="/contact"
+            />
+          </div>
+        </div>
+      </section>
+
 
       {/* VALUES */}
       <section className="bg-white py-24">
