@@ -34,7 +34,7 @@ const schema = z.object({
   notes: z.string().trim().max(500).optional(),
 });
 
-type PayMethod = "mpesa" | "paypal" | "card";
+type PayMethod = "mpesa" | "paypal" | "card" | "cod";
 
 function Checkout() {
   const { items, subtotal, clear } = useCart();
@@ -140,7 +140,7 @@ function Checkout() {
               {/* PAYMENT METHOD */}
               <div className="mt-8">
                 <h3 className="font-display text-xl text-ocean">Payment Method</h3>
-                <div className="mt-4 grid gap-3 sm:grid-cols-3">
+                <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                   <PayOption
                     active={method === "mpesa"}
                     onClick={() => setMethod("mpesa")}
@@ -162,6 +162,21 @@ function Checkout() {
                     label="Credit Card"
                     hint="Visa / Mastercard"
                   />
+                  <button
+                    type="button"
+                    onClick={() => setMethod("cod")}
+                    className={`group flex flex-col items-start gap-1 rounded-2xl border p-4 text-left transition-all ${
+                      method === "cod"
+                        ? "border-royal bg-white shadow-crystal"
+                        : "border-ice bg-white/60 hover:border-aqua"
+                    }`}
+                  >
+                    <div className={`flex h-12 w-16 items-center justify-center rounded-xl bg-gradient-to-br from-aqua/20 to-royal/20 ${method === "cod" ? "shadow-crystal" : ""}`}>
+                      <span className="text-2xl">💵</span>
+                    </div>
+                    <div className="mt-1 text-sm font-semibold text-ocean">Pay on Delivery</div>
+                    <div className="text-[11px] text-muted-foreground">Cash on arrival</div>
+                  </button>
                 </div>
 
                 <div className="mt-5 rounded-2xl border border-ice bg-white/70 p-5 text-sm text-ocean/90">
@@ -207,8 +222,17 @@ function Checkout() {
                       <p className="text-xs text-muted-foreground">Processed securely. We never store card details.</p>
                     </div>
                   )}
+                  {method === "cod" && (
+                    <div className="space-y-2">
+                      <p className="font-medium text-ocean">Pay on Delivery</p>
+                      <p className="text-muted-foreground">
+                        Pay <span className="font-display text-royal">KSh {total}</span> in cash to our delivery rider upon arrival. Please have exact change ready when possible.
+                      </p>
+                    </div>
+                  )}
                 </div>
               </div>
+
 
               <button type="submit" className="btn-crystal mt-8 flex w-full justify-center">
                 Place Order — KSh {total}
