@@ -105,9 +105,9 @@ function Checkout() {
           <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-aqua/20 animate-[ripple_2s_ease-out_infinite]">
             <CheckCircle2 className="h-10 w-10 text-royal" />
           </div>
-          <h1 className="mt-6 font-display text-4xl text-ocean">Order Placed!</h1>
+          <h1 className="mt-6 font-display text-4xl text-ocean">Thank you!</h1>
           <p className="mt-3 text-muted-foreground">
-            Thank you for choosing Tulasha. We've received your order and will contact you shortly to confirm delivery.
+            Your order has been received. We will contact you shortly to confirm delivery.
           </p>
           <div className="mt-6 grid grid-cols-2 gap-3">
             <div className="rounded-2xl bg-ice p-4">
@@ -264,8 +264,8 @@ function Checkout() {
               </div>
 
 
-              <button type="submit" className="btn-crystal mt-8 flex w-full justify-center">
-                Place Order — KSh {total}
+              <button type="submit" disabled={submitting} className="btn-crystal mt-8 flex w-full justify-center disabled:opacity-70">
+                {submitting ? "Placing order..." : `Place Order — KSh ${total}`}
               </button>
             </form>
 
