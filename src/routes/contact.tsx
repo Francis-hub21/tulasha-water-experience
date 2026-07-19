@@ -1,9 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { z } from "zod";
-import { Mail, MapPin, Phone, Send } from "lucide-react";
+import { CheckCircle2, Mail, MapPin, Phone, Send } from "lucide-react";
 import { toast } from "sonner";
 import { Bubbles, WaveDivider } from "@/components/tulasha/WaterBackground";
+import { sendForm } from "@/lib/send-form";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -18,23 +19,38 @@ export const Route = createFileRoute("/contact")({
 const schema = z.object({
   name: z.string().trim().min(2).max(80),
   email: z.string().trim().email().max(120),
+  phone: z.string().trim().max(30).optional().or(z.literal("")),
   message: z.string().trim().min(10).max(1000),
 });
 
 function Contact() {
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
 
-  const submit = (e: React.FormEvent<HTMLFormElement>) => {
+  const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const data = Object.fromEntries(new FormData(e.currentTarget).entries());
+    const form = e.currentTarget;
+    const data = Object.fromEntries(new FormData(form).entries());
     const res = schema.safeParse(data);
     if (!res.success) {
       toast.error(res.error.issues[0]?.message ?? "Invalid input");
       return;
     }
-    toast.success("Message sent — we'll be in touch shortly.");
-    setSent(true);
-    e.currentTarget.reset();
+    setSending(true);
+    try {
+      await sendForm("New Tulasha contact message", {
+        Name: res.data.name,
+        Email: res.data.email,
+        Phone: res.data.phone || "—",
+        Message: res.data.message,
+      });
+      setSent(true);
+      form.reset();
+    } catch {
+      toast.error("Could not send message. Please try again or email us directly.");
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
