@@ -90,17 +90,33 @@ function Contact() {
             </div>
           </div>
 
-          <form onSubmit={submit} className="glass rounded-3xl p-8">
-            <h2 className="font-display text-3xl text-ocean">Send a message</h2>
-            <div className="mt-6 grid gap-4">
-              <input name="name" placeholder="Your name" className="rounded-2xl border border-input bg-white/70 px-4 py-3 text-sm outline-none focus:border-aqua focus:ring-2 focus:ring-aqua/30" />
-              <input name="email" type="email" placeholder="Email address" className="rounded-2xl border border-input bg-white/70 px-4 py-3 text-sm outline-none focus:border-aqua focus:ring-2 focus:ring-aqua/30" />
-              <textarea name="message" rows={5} placeholder="How can we help?" className="rounded-2xl border border-input bg-white/70 px-4 py-3 text-sm outline-none focus:border-aqua focus:ring-2 focus:ring-aqua/30" />
-              <button type="submit" className="btn-crystal inline-flex items-center justify-center gap-2">
-                <Send className="h-4 w-4" /> {sent ? "Send another" : "Send message"}
+          {sent ? (
+            <div className="glass flex flex-col items-center justify-center rounded-3xl p-10 text-center">
+              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-aqua/20 animate-[ripple_2s_ease-out_infinite]">
+                <CheckCircle2 className="h-8 w-8 text-royal" />
+              </div>
+              <h2 className="mt-5 font-display text-3xl text-ocean">Thank you!</h2>
+              <p className="mt-3 text-muted-foreground">
+                Your message has been received. We will contact you shortly.
+              </p>
+              <button onClick={() => setSent(false)} className="btn-ghost-crystal mt-6">
+                Send another message
               </button>
             </div>
-          </form>
+          ) : (
+            <form onSubmit={submit} className="glass rounded-3xl p-8">
+              <h2 className="font-display text-3xl text-ocean">Send a message</h2>
+              <div className="mt-6 grid gap-4">
+                <input name="name" placeholder="Your name" className="rounded-2xl border border-input bg-white/70 px-4 py-3 text-sm outline-none focus:border-aqua focus:ring-2 focus:ring-aqua/30" />
+                <input name="email" type="email" placeholder="Email address" className="rounded-2xl border border-input bg-white/70 px-4 py-3 text-sm outline-none focus:border-aqua focus:ring-2 focus:ring-aqua/30" />
+                <input name="phone" type="tel" placeholder="Phone number (optional)" className="rounded-2xl border border-input bg-white/70 px-4 py-3 text-sm outline-none focus:border-aqua focus:ring-2 focus:ring-aqua/30" />
+                <textarea name="message" rows={5} placeholder="How can we help?" className="rounded-2xl border border-input bg-white/70 px-4 py-3 text-sm outline-none focus:border-aqua focus:ring-2 focus:ring-aqua/30" />
+                <button type="submit" disabled={sending} className="btn-crystal inline-flex items-center justify-center gap-2 disabled:opacity-70">
+                  <Send className="h-4 w-4" /> {sending ? "Sending..." : "Send message"}
+                </button>
+              </div>
+            </form>
+          )}
         </div>
       </section>
     </>
