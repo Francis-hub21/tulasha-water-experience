@@ -14,6 +14,7 @@ import { useCart } from "@/lib/cart-context";
 import { useCoins, TIERS } from "@/lib/coins-context";
 import { productImage } from "@/components/tulasha/ProductImage";
 import { toast } from "sonner";
+import { sendForm } from "@/lib/send-form";
 import mpesaLogo from "@/assets/mpesa-logo.png.asset.json";
 import paypalLogo from "@/assets/paypal-logo.png.asset.json";
 import cardLogo from "@/assets/mastercard-logo.png.asset.json";
@@ -44,6 +45,7 @@ function Checkout() {
   const [success, setSuccess] = useState<{ earned: number; used: number; paid: number } | null>(null);
   const [method, setMethod] = useState<PayMethod>("mpesa");
   const [useCoinsDiscount, setUseCoinsDiscount] = useState(true);
+  const [submitting, setSubmitting] = useState(false);
 
   const empty = items.length === 0;
   const { discount, coinsUsed } = useCoinsDiscount
@@ -51,7 +53,14 @@ function Checkout() {
     : { discount: 0, coinsUsed: 0 };
   const total = Math.max(0, subtotal - discount);
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const methodLabel: Record<PayMethod, string> = {
+    mpesa: "M-Pesa",
+    paypal: "PayPal",
+    card: "Credit Card",
+    cod: "Pay on Delivery",
+  };
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(e.currentTarget).entries());
     const result = schema.safeParse(data);
@@ -62,10 +71,31 @@ function Checkout() {
       return;
     }
     setErrors({});
-    if (coinsUsed > 0) spend(coinsUsed);
-    const earned = earn(total);
-    setSuccess({ earned, used: coinsUsed, paid: total });
-    clear();
+    setSubmitting(true);
+    try {
+      const itemsList = items
+        .map((i) => `• ${i.name} (${i.size}) × ${i.quantity} — KSh ${i.price * i.quantity}`)
+        .join("\n");
+      await sendForm(`New Tulasha order — KSh ${total}`, {
+        Name: result.data.name,
+        Phone: result.data.phone,
+        "Delivery Address": result.data.location,
+        Notes: result.data.notes || "—",
+        "Payment Method": methodLabel[method],
+        Items: itemsList,
+        Subtotal: `KSh ${subtotal}`,
+        Discount: discount > 0 ? `− KSh ${discount}` : "—",
+        Total: `KSh ${total}`,
+      });
+      if (coinsUsed > 0) spend(coinsUsed);
+      const earned = earn(total);
+      setSuccess({ earned, used: coinsUsed, paid: total });
+      clear();
+    } catch {
+      toast.error("Could not place order. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   if (success) {
@@ -75,9 +105,9 @@ function Checkout() {
           <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-aqua/20 animate-[ripple_2s_ease-out_infinite]">
             <CheckCircle2 className="h-10 w-10 text-royal" />
           </div>
-          <h1 className="mt-6 font-display text-4xl text-ocean">Order Placed!</h1>
+          <h1 className="mt-6 font-display text-4xl text-ocean">Thank you!</h1>
           <p className="mt-3 text-muted-foreground">
-            Thank you for choosing Tulasha. We've received your order and will contact you shortly to confirm delivery.
+            Your order has been received. We will contact you shortly to confirm delivery.
           </p>
           <div className="mt-6 grid grid-cols-2 gap-3">
             <div className="rounded-2xl bg-ice p-4">
@@ -234,8 +264,8 @@ function Checkout() {
               </div>
 
 
-              <button type="submit" className="btn-crystal mt-8 flex w-full justify-center">
-                Place Order — KSh {total}
+              <button type="submit" disabled={submitting} className="btn-crystal mt-8 flex w-full justify-center disabled:opacity-70">
+                {submitting ? "Placing order..." : `Place Order — KSh ${total}`}
               </button>
             </form>
 

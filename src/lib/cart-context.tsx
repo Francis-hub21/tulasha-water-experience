@@ -140,6 +140,16 @@ export const PRODUCTS: Product[] = [
     image: "",
   },
   {
+    id: "tulasha-18.9l",
+    name: "Tulasha 18.9 Litre",
+    size: "18.9 L",
+    price: 700,
+    unit: "per piece",
+    category: "bottled",
+    description: "Premium dispenser bottle — 18.9L of pure Aberdare spring water for home & office.",
+    image: "",
+  },
+  {
     id: "tulasha-20l",
     name: "Tulasha 20 Litre",
     size: "20 L",

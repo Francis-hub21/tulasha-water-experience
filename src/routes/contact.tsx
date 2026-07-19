@@ -1,9 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { z } from "zod";
-import { Mail, MapPin, Phone, Send } from "lucide-react";
+import { CheckCircle2, Mail, MapPin, Phone, Send } from "lucide-react";
 import { toast } from "sonner";
 import { Bubbles, WaveDivider } from "@/components/tulasha/WaterBackground";
+import { sendForm } from "@/lib/send-form";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -18,23 +19,38 @@ export const Route = createFileRoute("/contact")({
 const schema = z.object({
   name: z.string().trim().min(2).max(80),
   email: z.string().trim().email().max(120),
+  phone: z.string().trim().max(30).optional().or(z.literal("")),
   message: z.string().trim().min(10).max(1000),
 });
 
 function Contact() {
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
 
-  const submit = (e: React.FormEvent<HTMLFormElement>) => {
+  const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const data = Object.fromEntries(new FormData(e.currentTarget).entries());
+    const form = e.currentTarget;
+    const data = Object.fromEntries(new FormData(form).entries());
     const res = schema.safeParse(data);
     if (!res.success) {
       toast.error(res.error.issues[0]?.message ?? "Invalid input");
       return;
     }
-    toast.success("Message sent — we'll be in touch shortly.");
-    setSent(true);
-    e.currentTarget.reset();
+    setSending(true);
+    try {
+      await sendForm("New Tulasha contact message", {
+        Name: res.data.name,
+        Email: res.data.email,
+        Phone: res.data.phone || "—",
+        Message: res.data.message,
+      });
+      setSent(true);
+      form.reset();
+    } catch {
+      toast.error("Could not send message. Please try again or email us directly.");
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -74,17 +90,33 @@ function Contact() {
             </div>
           </div>
 
-          <form onSubmit={submit} className="glass rounded-3xl p-8">
-            <h2 className="font-display text-3xl text-ocean">Send a message</h2>
-            <div className="mt-6 grid gap-4">
-              <input name="name" placeholder="Your name" className="rounded-2xl border border-input bg-white/70 px-4 py-3 text-sm outline-none focus:border-aqua focus:ring-2 focus:ring-aqua/30" />
-              <input name="email" type="email" placeholder="Email address" className="rounded-2xl border border-input bg-white/70 px-4 py-3 text-sm outline-none focus:border-aqua focus:ring-2 focus:ring-aqua/30" />
-              <textarea name="message" rows={5} placeholder="How can we help?" className="rounded-2xl border border-input bg-white/70 px-4 py-3 text-sm outline-none focus:border-aqua focus:ring-2 focus:ring-aqua/30" />
-              <button type="submit" className="btn-crystal inline-flex items-center justify-center gap-2">
-                <Send className="h-4 w-4" /> {sent ? "Send another" : "Send message"}
+          {sent ? (
+            <div className="glass flex flex-col items-center justify-center rounded-3xl p-10 text-center">
+              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-aqua/20 animate-[ripple_2s_ease-out_infinite]">
+                <CheckCircle2 className="h-8 w-8 text-royal" />
+              </div>
+              <h2 className="mt-5 font-display text-3xl text-ocean">Thank you!</h2>
+              <p className="mt-3 text-muted-foreground">
+                Your message has been received. We will contact you shortly.
+              </p>
+              <button onClick={() => setSent(false)} className="btn-ghost-crystal mt-6">
+                Send another message
               </button>
             </div>
-          </form>
+          ) : (
+            <form onSubmit={submit} className="glass rounded-3xl p-8">
+              <h2 className="font-display text-3xl text-ocean">Send a message</h2>
+              <div className="mt-6 grid gap-4">
+                <input name="name" placeholder="Your name" className="rounded-2xl border border-input bg-white/70 px-4 py-3 text-sm outline-none focus:border-aqua focus:ring-2 focus:ring-aqua/30" />
+                <input name="email" type="email" placeholder="Email address" className="rounded-2xl border border-input bg-white/70 px-4 py-3 text-sm outline-none focus:border-aqua focus:ring-2 focus:ring-aqua/30" />
+                <input name="phone" type="tel" placeholder="Phone number (optional)" className="rounded-2xl border border-input bg-white/70 px-4 py-3 text-sm outline-none focus:border-aqua focus:ring-2 focus:ring-aqua/30" />
+                <textarea name="message" rows={5} placeholder="How can we help?" className="rounded-2xl border border-input bg-white/70 px-4 py-3 text-sm outline-none focus:border-aqua focus:ring-2 focus:ring-aqua/30" />
+                <button type="submit" disabled={sending} className="btn-crystal inline-flex items-center justify-center gap-2 disabled:opacity-70">
+                  <Send className="h-4 w-4" /> {sending ? "Sending..." : "Send message"}
+                </button>
+              </div>
+            </form>
+          )}
         </div>
       </section>
     </>
