@@ -14,7 +14,8 @@ const map: Record<string, string> = {
   "tulasha-1.5l": bottle1l,
   "tulasha-5l": bottle5l,
   "tulasha-10l": bottle5l,
-  "tulasha-20l": bottle18l,
+  "tulasha-18.9l": bottle18l,
+  "tulasha-20l": bottle5l,
   "refill-18-9l": bottle18l,
   "refill-10l": bottle5l,
 };

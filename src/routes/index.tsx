@@ -114,7 +114,7 @@ function Home() {
           <div className="mt-16 grid gap-6 md:grid-cols-3">
             <PricingCard
               title="Home Plan"
-              price="KSh X,XXX"
+              price="KSh 1,500"
               period="/ month"
               bullets={["Recurring monthly delivery", "Free dispenser setup", "Perfect for families"]}
               cta="Subscribe Now"
@@ -122,7 +122,7 @@ function Home() {
             />
             <PricingCard
               title="Office & Corporate"
-              price="KSh X,XXX"
+              price="KSh 3,000"
               period="/ month"
               bullets={["Premium multi-gallon supply", "Scheduled weekly restocking", "Dedicated account manager"]}
               cta="Start Free Trial"
