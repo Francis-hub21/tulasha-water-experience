@@ -13,7 +13,7 @@ export const Route = createFileRoute("/products")({
       {
         name: "description",
         content:
-          "Shop Tulasha bottled water in 350ml, 500ml, 1L, 1.5L, 5L, 10L and 20L, plus 18.9L & 10L refills. Fresh from the Aberdare spring.",
+          "Shop Tulasha bottled water in 500ml, 1L, 1.5L, 5L, 10L and 18.9L, plus 18.9L & 10L refills. Fresh from the Aberdare spring.",
       },
     ],
   }),

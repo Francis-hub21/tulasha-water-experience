@@ -80,26 +80,8 @@ export function useCart() {
 export const PRODUCTS: Product[] = [
   // BOTTLED — packs & pieces
   {
-    id: "tulasha-350ml",
-    name: "Tulasha 350ml",
-    size: "350 ml",
-    price: 350,
-    unit: "per pack",
-    category: "bottled",
-    description: "Pocket-sized purity — perfect for meetings, kids' lunches and travel.",
-    image: "",
-  },
-  {
-    id: "tulasha-500ml",
-    name: "Tulasha 500ml",
-    size: "500 ml",
-    price: 400,
-    unit: "per pack",
-    category: "bottled",
-    description: "Perfectly portable. Crisp spring water for on-the-go moments.",
-    image: "",
-  },
-  {
+
+
     id: "tulasha-1l",
     name: "Tulasha 1 Litre",
     size: "1 L",
@@ -147,16 +129,6 @@ export const PRODUCTS: Product[] = [
     unit: "per piece",
     category: "bottled",
     description: "Premium dispenser bottle — 18.9L of pure Aberdare spring water for home & office.",
-    image: "",
-  },
-  {
-    id: "tulasha-20l",
-    name: "Tulasha 20 Litre",
-    size: "20 L",
-    price: 500,
-    unit: "per piece",
-    category: "bottled",
-    description: "Bulk purity for households and businesses that never run dry.",
     image: "",
   },
   // REFILL
