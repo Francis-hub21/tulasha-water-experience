@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { Facebook, Instagram, Mail, MapPin, Phone, Twitter } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
+
 import { WaveDivider } from "./WaterBackground";
 import footerLogoAsset from "@/assets/tulasha-footer-logo-transparent.png.asset.json";
 
@@ -21,19 +22,8 @@ export function Footer() {
             <p className="text-sm text-white/70">
               Pure spring water from the Aberdare Forest. Naturally purified, mineralised by nature, delivered with care.
             </p>
-            <div className="mt-6 flex gap-3">
-              {[Facebook, Instagram, Twitter].map((Icon, i) => (
-                <a
-                  key={i}
-                  href="#"
-                  className="glass-dark flex h-10 w-10 items-center justify-center rounded-full transition-transform hover:scale-110"
-                  aria-label="social"
-                >
-                  <Icon className="h-4 w-4" />
-                </a>
-              ))}
-            </div>
           </div>
+
 
           <div>
             <h4 className="mb-4 font-display text-lg">Explore</h4>
