@@ -53,7 +53,7 @@ export function Footer() {
                 </Link>
               </li>
               <li className="text-white/50">Nairobi · coming soon</li>
-              <li className="text-white/50">Nakuru · coming soon</li>
+              <li>Water Delivery in Nakuru</li>
             </ul>
           </div>
 
