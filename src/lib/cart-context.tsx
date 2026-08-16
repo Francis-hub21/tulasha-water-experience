@@ -81,6 +81,7 @@ export const PRODUCTS: Product[] = [
   // BOTTLED — packs & pieces
   {
 
+
     id: "tulasha-1l",
     name: "Tulasha 1 Litre",
     size: "1 L",
@@ -128,16 +129,6 @@ export const PRODUCTS: Product[] = [
     unit: "per piece",
     category: "bottled",
     description: "Premium dispenser bottle — 18.9L of pure Aberdare spring water for home & office.",
-    image: "",
-  },
-  {
-    id: "tulasha-20l",
-    name: "Tulasha 20 Litre",
-    size: "20 L",
-    price: 500,
-    unit: "per piece",
-    category: "bottled",
-    description: "Bulk purity for households and businesses that never run dry.",
     image: "",
   },
   // REFILL
