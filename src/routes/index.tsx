@@ -98,47 +98,55 @@ function Home() {
         <WaveDivider color="white" />
       </section>
 
-      {/* PRICING PLANS */}
+      {/* AUTOMATED SERVICES */}
       <section className="bg-white py-24">
         <div className="mx-auto max-w-7xl px-6">
           <Reveal className="mx-auto max-w-2xl text-center">
-            <p className="text-sm uppercase tracking-[0.3em] text-aqua">Delivery Plans</p>
+            <p className="text-sm uppercase tracking-[0.3em] text-aqua">Automated Delivery</p>
             <h2 className="mt-3 font-display text-4xl text-ocean md:text-5xl">
-              Choose the plan that fits your life.
+              Water that arrives before you ask.
             </h2>
             <p className="mt-4 text-muted-foreground">
-              Flexible bottled water delivery for homes, offices, and events across Kenya.
+              Fully automated bottled water supply for homes, offices, and events across Kenya.
             </p>
           </Reveal>
 
           <div className="mt-16 grid gap-6 md:grid-cols-3">
             <PricingCard
-              title="Home Plan"
-              price="KSh 1,500"
-              period="/ month"
-              bullets={["Recurring monthly delivery", "Free dispenser setup", "Perfect for families"]}
-              cta="Subscribe Now"
+              title="Automatic Home Supply"
+              bullets={[
+                "Automatic Smart Top-Ups — fresh water arrives before your current bottle runs out",
+                "Zero-Ordering Delivery — no calls or reminders needed",
+                "Flexible Scheduling — deliveries timed perfectly around your family's routine",
+              ]}
+              cta="Order for Home"
               to="/checkout"
             />
             <PricingCard
-              title="Office & Corporate"
-              price="KSh 3,000"
-              period="/ month"
-              bullets={["Premium multi-gallon supply", "Scheduled weekly restocking", "Dedicated account manager"]}
-              cta="Start Free Trial"
+              title="Automated Office & Corporate"
+              bullets={[
+                "Hands-Off Workspace Supply — refills delivered automatically based on office usage",
+                "Scheduled Weekly Restocking — consistent, autopilot deliveries that never disrupt work",
+                "Automated Invoicing — seamless digital receipts sent straight to your accounting team",
+              ]}
+              cta="Request Corporate Trial"
               to="/contact"
               highlight
             />
             <PricingCard
               title="Bulk & Event Supply"
-              price="Custom Pricing"
-              bullets={["Large private events", "Commercial & construction sites", "Custom branded bottles"]}
-              cta="Get a Quote"
+              bullets={[
+                "Auto-Calculated Event Volume — tell us your guest count; we handle the math and supply",
+                "End-to-End Onsite Logistics — seamless drop-off, setup, and teardown",
+                "Custom Branded Bottles — tailored label design and automated printing for your theme",
+              ]}
+              cta="Get a Custom Quote"
               to="/contact"
             />
           </div>
         </div>
       </section>
+
 
 
       {/* VALUES */}
