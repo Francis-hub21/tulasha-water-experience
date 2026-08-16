@@ -80,26 +80,7 @@ export function useCart() {
 export const PRODUCTS: Product[] = [
   // BOTTLED — packs & pieces
   {
-    id: "tulasha-350ml",
-    name: "Tulasha 350ml",
-    size: "350 ml",
-    price: 350,
-    unit: "per pack",
-    category: "bottled",
-    description: "Pocket-sized purity — perfect for meetings, kids' lunches and travel.",
-    image: "",
-  },
-  {
-    id: "tulasha-500ml",
-    name: "Tulasha 500ml",
-    size: "500 ml",
-    price: 400,
-    unit: "per pack",
-    category: "bottled",
-    description: "Perfectly portable. Crisp spring water for on-the-go moments.",
-    image: "",
-  },
-  {
+
     id: "tulasha-1l",
     name: "Tulasha 1 Litre",
     size: "1 L",
