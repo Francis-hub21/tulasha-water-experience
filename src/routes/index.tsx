@@ -1,6 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Check, Droplets, Leaf, Mountain, ShieldCheck, Sparkles, Star } from "lucide-react";
 import bottle from "@/assets/tulasha-hero-bottle.png";
+import lineupAsset from "@/assets/tulasha-family-lineup.png.asset.json";
+
 import { Bubbles, Ripple, WaveDivider } from "@/components/tulasha/WaterBackground";
 import { PRODUCTS } from "@/lib/cart-context";
 import { productImage } from "@/components/tulasha/ProductImage";
@@ -216,31 +218,40 @@ function Home() {
 
       {/* CTA */}
       <section className="relative overflow-hidden py-24">
-        <div className="gradient-royal absolute inset-x-6 inset-y-6 rounded-[3rem] md:inset-x-12" />
+        <div className="absolute inset-x-6 inset-y-6 overflow-hidden rounded-[3rem] md:inset-x-12">
+          <img
+            src={lineupAsset.url}
+            alt="Full Tulasha bottled water range from 500ml to 18.9 litres"
+            className="h-full w-full object-cover"
+            loading="lazy"
+          />
+          <div className="absolute inset-0 bg-ocean/45" />
+        </div>
         <div className="relative mx-auto flex max-w-5xl flex-col items-center px-8 py-16 text-center text-white">
           <Sparkles className="h-8 w-8 text-aqua" />
           <h2 className="mt-4 font-display text-4xl md:text-5xl">Drink Tulasha. Live Better.</h2>
-          <p className="mt-4 max-w-xl text-white/80">
+          <p className="mt-4 max-w-xl text-white/90">
             Fresh from the Kinangop spring, delivered to your door.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link to="/products" className="rounded-full bg-white px-8 py-3 font-medium text-royal transition-transform hover:scale-105">
               Shop Products
             </Link>
-            <Link to="/about" className="rounded-full border border-white/30 px-8 py-3 font-medium text-white transition-colors hover:bg-white/10">
+            <Link to="/about" className="rounded-full border border-white/40 px-8 py-3 font-medium text-white transition-colors hover:bg-white/10">
               Our Story
             </Link>
           </div>
         </div>
       </section>
+
     </>
   );
 }
 
 function PricingCard({
-  title, price, period, bullets, cta, to, highlight,
+  title, bullets, cta, to, highlight,
 }: {
-  title: string; price: string; period?: string; bullets: string[]; cta: string; to: string; highlight?: boolean;
+  title: string; bullets: string[]; cta: string; to: string; highlight?: boolean;
 }) {
   return (
     <Reveal>
@@ -257,10 +268,7 @@ function PricingCard({
           </span>
         )}
         <h3 className={`font-display text-2xl ${highlight ? "text-white" : "text-ocean"}`}>{title}</h3>
-        <div className="mt-4 flex items-baseline gap-1">
-          <span className={`font-display text-4xl ${highlight ? "text-white" : "text-royal"}`}>{price}</span>
-          {period && <span className={highlight ? "text-white/70" : "text-muted-foreground"}>{period}</span>}
-        </div>
+
         <ul className="mt-6 flex-1 space-y-3 text-sm">
           {bullets.map((b) => (
             <li key={b} className="flex items-start gap-2">
