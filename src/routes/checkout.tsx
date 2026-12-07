@@ -5,6 +5,7 @@ import {
   CheckCircle2,
   Coins,
   MapPin,
+  MessageCircle,
   Phone,
   Sparkles,
   StickyNote,
@@ -16,17 +17,20 @@ import { productImage } from "@/components/tulasha/ProductImage";
 import { toast } from "sonner";
 import { sendForm } from "@/lib/send-form";
 import mpesaLogo from "@/assets/mpesa-logo.png.asset.json";
-import paypalLogo from "@/assets/paypal-logo.png.asset.json";
 import cardLogo from "@/assets/mastercard-logo.png.asset.json";
 
 export const Route = createFileRoute("/checkout")({
   head: () => ({
-    meta: [{ title: "Checkout — Tulasha" }, { name: "description", content: "Complete your Tulasha order." }],
+    meta: [
+      { title: "Checkout — Tulasha" },
+      { name: "description", content: "Complete your Tulasha order." },
+    ],
   }),
   component: Checkout,
 });
 
 const MPESA_TILL = "0725955393";
+const WHATSAPP_NUMBER = "254725955393";
 
 const schema = z.object({
   name: z.string().trim().min(2, "Please enter your full name").max(100),
@@ -35,7 +39,7 @@ const schema = z.object({
   notes: z.string().trim().max(500).optional(),
 });
 
-type PayMethod = "mpesa" | "paypal" | "card" | "cod";
+type PayMethod = "mpesa" | "card" | "cod";
 
 function Checkout() {
   const { items, subtotal, clear } = useCart();
@@ -47,6 +51,11 @@ function Checkout() {
   const [useCoinsDiscount, setUseCoinsDiscount] = useState(true);
   const [submitting, setSubmitting] = useState(false);
 
+  const [customerName, setCustomerName] = useState("");
+  const [customerPhone, setCustomerPhone] = useState("");
+  const [deliveryLocation, setDeliveryLocation] = useState("");
+  const [deliveryNotes, setDeliveryNotes] = useState("");
+
   const empty = items.length === 0;
   const { discount, coinsUsed } = useCoinsDiscount
     ? redeemMax(subtotal)
@@ -55,14 +64,46 @@ function Checkout() {
 
   const methodLabel: Record<PayMethod, string> = {
     mpesa: "M-Pesa",
-    paypal: "PayPal",
     card: "Credit Card",
     cod: "Pay on Delivery",
+  };
+  const handleWhatsAppOrder = () => {
+    const itemsList = items
+      .map((i) => `• ${i.name} (${i.size}) × ${i.quantity} — KSh ${i.price * i.quantity}`)
+      .join("\n");
+
+    const message = [
+      "*New Tulasha Pure Spring Water Order*",
+      "",
+      "*Items:*",
+      itemsList,
+      "",
+      `*Subtotal:* KSh ${subtotal}`,
+      discount > 0 ? `*Coins Discount:* − KSh ${discount}` : null,
+      `*Total:* KSh ${total}`,
+      `*Payment Method:* ${methodLabel[method]}`,
+      "",
+      "*Customer Details:*",
+      `Name: ${customerName || "Not provided"}`,
+      `Phone: ${customerPhone || "Not provided"}`,
+      `Delivery Location: ${deliveryLocation || "Not provided"}`,
+      deliveryNotes ? `Notes: ${deliveryNotes}` : null,
+    ]
+      .filter(Boolean)
+      .join("\n");
+
+    const url = `https://wa.me{WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    window.open(url, "_blank", "noopener,noreferrer");
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const data = Object.fromEntries(new FormData(e.currentTarget).entries());
+    const data = {
+      name: customerName,
+      phone: customerPhone,
+      location: deliveryLocation,
+      notes: deliveryNotes,
+    };
     const result = schema.safeParse(data);
     if (!result.success) {
       const errs: Record<string, string> = {};
@@ -97,7 +138,6 @@ function Checkout() {
       setSubmitting(false);
     }
   };
-
   if (success) {
     return (
       <section className="gradient-hero flex min-h-[80vh] items-center justify-center px-6 py-16">
@@ -151,39 +191,58 @@ function Checkout() {
           <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_400px]">
             <form onSubmit={handleSubmit} className="glass rounded-3xl p-6 md:p-8">
               <div className="grid gap-5">
-                <Field icon={<User className="h-4 w-4" />} label="Full Name" name="name" error={errors.name} placeholder="Your full name" />
-                <Field icon={<Phone className="h-4 w-4" />} label="Phone Number" name="phone" type="tel" error={errors.phone} placeholder="+254 700 000 000" />
-                <Field icon={<MapPin className="h-4 w-4" />} label="Delivery Location" name="location" error={errors.location} placeholder="Estate, town, county" />
+                <Field
+                  icon={<User className="h-4 w-4" />}
+                  label="Full Name"
+                  name="name"
+                  value={customerName}
+                  onChange={setCustomerName}
+                  error={errors.name}
+                  placeholder="Your full name"
+                />
+                <Field
+                  icon={<Phone className="h-4 w-4" />}
+                  label="Phone Number"
+                  name="phone"
+                  type="tel"
+                  value={customerPhone}
+                  onChange={setCustomerPhone}
+                  error={errors.phone}
+                  placeholder="+254 700 000 000"
+                />
+                <Field
+                  icon={<MapPin className="h-4 w-4" />}
+                  label="Delivery Location"
+                  name="location"
+                  value={deliveryLocation}
+                  onChange={setDeliveryLocation}
+                  error={errors.location}
+                  placeholder="Estate, town, county (e.g., Naivasha, Kinangop, Nairobi)"
+                />
                 <div>
                   <label className="mb-2 flex items-center gap-2 text-sm font-medium text-ocean">
-                    <StickyNote className="h-4 w-4" /> Additional Notes <span className="text-muted-foreground">(optional)</span>
+                    <StickyNote className="h-4 w-4" /> Additional Notes{" "}
+                    <span className="text-muted-foreground">(optional)</span>
                   </label>
                   <textarea
                     name="notes"
                     rows={3}
+                    value={deliveryNotes}
+                    onChange={(e) => setDeliveryNotes(e.target.value)}
                     placeholder="Landmarks, gate access, preferred time..."
                     className="w-full rounded-2xl border border-input bg-white/60 px-4 py-3 text-sm outline-none focus:border-aqua focus:ring-2 focus:ring-aqua/30"
                   />
                 </div>
               </div>
-
-              {/* PAYMENT METHOD */}
               <div className="mt-8">
                 <h3 className="font-display text-xl text-ocean">Payment Method</h3>
-                <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="mt-4 grid gap-3 sm:grid-cols-3">
                   <PayOption
                     active={method === "mpesa"}
                     onClick={() => setMethod("mpesa")}
                     logo={mpesaLogo.url}
                     label="M-Pesa"
                     hint="Kenya"
-                  />
-                  <PayOption
-                    active={method === "paypal"}
-                    onClick={() => setMethod("paypal")}
-                    logo={paypalLogo.url}
-                    label="PayPal"
-                    hint="Global"
                   />
                   <PayOption
                     active={method === "card"}
@@ -201,7 +260,11 @@ function Checkout() {
                         : "border-ice bg-white/60 hover:border-aqua"
                     }`}
                   >
-                    <div className={`flex h-12 w-16 items-center justify-center rounded-xl bg-gradient-to-br from-aqua/20 to-royal/20 ${method === "cod" ? "shadow-crystal" : ""}`}>
+                    <div
+                      className={`flex h-12 w-16 items-center justify-center rounded-xl bg-gradient-to-br from-aqua/20 to-royal/20 ${
+                        method === "cod" ? "shadow-crystal" : ""
+                      }`}
+                    >
                       <span className="text-2xl">💵</span>
                     </div>
                     <div className="mt-1 text-sm font-semibold text-ocean">Pay on Delivery</div>
@@ -233,21 +296,24 @@ function Checkout() {
                       </ol>
                     </div>
                   )}
-                  {method === "paypal" && (
-                    <div className="space-y-2">
-                      <p className="font-medium text-ocean">Pay via PayPal</p>
-                      <p className="text-muted-foreground">
-                        After placing your order, you'll be redirected to PayPal to complete the KSh {total} payment securely.
-                      </p>
-                    </div>
-                  )}
                   {method === "card" && (
                     <div className="grid gap-3">
                       <p className="font-medium text-ocean">Card Details</p>
-                      <input placeholder="Card number" inputMode="numeric" className="rounded-xl border border-input bg-white/80 px-3 py-2 text-sm outline-none focus:border-aqua focus:ring-2 focus:ring-aqua/30" />
+                      <input
+                        placeholder="Card number"
+                        inputMode="numeric"
+                        className="rounded-xl border border-input bg-white/80 px-3 py-2 text-sm outline-none focus:border-aqua focus:ring-2 focus:ring-aqua/30"
+                      />
                       <div className="grid grid-cols-2 gap-3">
-                        <input placeholder="MM / YY" className="rounded-xl border border-input bg-white/80 px-3 py-2 text-sm outline-none focus:border-aqua focus:ring-2 focus:ring-aqua/30" />
-                        <input placeholder="CVC" inputMode="numeric" className="rounded-xl border border-input bg-white/80 px-3 py-2 text-sm outline-none focus:border-aqua focus:ring-2 focus:ring-aqua/30" />
+                        <input
+                          placeholder="MM / YY"
+                          className="rounded-xl border border-input bg-white/80 px-3 py-2 text-sm outline-none focus:border-aqua focus:ring-2 focus:ring-aqua/30"
+                        />
+                        <input
+                          placeholder="CVC"
+                          inputMode="numeric"
+                          className="rounded-xl border border-input bg-white/80 px-3 py-2 text-sm outline-none focus:border-aqua focus:ring-2 focus:ring-aqua/30"
+                        />
                       </div>
                       <p className="text-xs text-muted-foreground">Processed securely. We never store card details.</p>
                     </div>
@@ -263,14 +329,25 @@ function Checkout() {
                 </div>
               </div>
 
-
-              <button type="submit" disabled={submitting} className="btn-crystal mt-8 flex w-full justify-center disabled:opacity-70">
-                {submitting ? "Placing order..." : `Place Order — KSh ${total}`}
-              </button>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="btn-crystal flex flex-1 items-center justify-center disabled:opacity-70"
+                >
+                  {submitting ? "Placing order..." : `Place Order — KSh ${total}`}
+                </button>
+                <button
+                  type="button"
+                  onClick={handleWhatsAppOrder}
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-3.5 text-sm font-semibold text-white shadow-md transition-all hover:bg-[#1ebe5d]"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  Order via WhatsApp
+                </button>
+              </div>
             </form>
-
             <aside className="flex flex-col gap-6">
-              {/* COINS PANEL */}
               <div className="glass rounded-3xl p-6">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
@@ -306,7 +383,6 @@ function Checkout() {
                     </div>
                   ))}
                 </div>
-
                 {discount > 0 || coinsUsed > 0 ? (
                   <label className="mt-4 flex items-start gap-3 rounded-2xl bg-ice p-3 text-sm">
                     <input
@@ -328,13 +404,19 @@ function Checkout() {
                 )}
               </div>
 
-              {/* ORDER SUMMARY */}
               <div className="glass h-fit rounded-3xl p-6">
                 <h2 className="font-display text-2xl text-ocean">Order Summary</h2>
                 <div className="mt-6 flex flex-col gap-3">
                   {items.map((i) => (
                     <div key={i.id} className="flex items-center gap-3">
-                      <img src={productImage(i.id)} alt="" className="h-14 w-14 shrink-0 object-contain" loading="lazy" width={100} height={100} />
+                      <img
+                        src={productImage(i.id)}
+                        alt=""
+                        className="h-14 w-14 shrink-0 object-contain"
+                        loading="lazy"
+                        width={100}
+                        height={100}
+                      />
                       <div className="min-w-0 flex-1">
                         <div className="truncate text-sm font-medium text-ocean">{i.name}</div>
                         <div className="text-xs text-muted-foreground">× {i.quantity}</div>
@@ -376,8 +458,18 @@ function Row({ label, value, accent }: { label: string; value: string; accent?: 
 }
 
 function PayOption({
-  active, onClick, logo, label, hint,
-}: { active: boolean; onClick: () => void; logo: string; label: string; hint: string }) {
+  active,
+  onClick,
+  logo,
+  label,
+  hint,
+}: {
+  active: boolean;
+  onClick: () => void;
+  logo: string;
+  label: string;
+  hint: string;
+}) {
   return (
     <button
       type="button"
@@ -388,7 +480,11 @@ function PayOption({
           : "border-ice bg-white/60 hover:border-aqua"
       }`}
     >
-      <div className={`flex h-12 w-16 items-center justify-center rounded-xl bg-white p-1.5 ${active ? "shadow-crystal" : ""}`}>
+      <div
+        className={`flex h-12 w-16 items-center justify-center rounded-xl bg-white p-1.5 ${
+          active ? "shadow-crystal" : ""
+        }`}
+      >
         <img src={logo} alt={label} className="max-h-full max-w-full object-contain" />
       </div>
       <div className="mt-1 text-sm font-semibold text-ocean">{label}</div>
@@ -398,14 +494,35 @@ function PayOption({
 }
 
 function Field({
-  icon, label, name, type = "text", error, placeholder,
-}: { icon: React.ReactNode; label: string; name: string; type?: string; error?: string; placeholder?: string }) {
+  icon,
+  label,
+  name,
+  type = "text",
+  value,
+  onChange,
+  error,
+  placeholder,
+}: {
+  icon: React.ReactNode;
+  label: string;
+  name: string;
+  type?: string;
+  value: string;
+  onChange: (val: string) => void;
+  error?: string;
+  placeholder?: string;
+}) {
   return (
     <div>
-      <label className="mb-2 flex items-center gap-2 text-sm font-medium text-ocean">{icon}{label}</label>
+      <label className="mb-2 flex items-center gap-2 text-sm font-medium text-ocean">
+        {icon}
+        {label}
+      </label>
       <input
         name={name}
         type={type}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         className="w-full rounded-2xl border border-input bg-white/60 px-4 py-3 text-sm outline-none focus:border-aqua focus:ring-2 focus:ring-aqua/30"
       />
