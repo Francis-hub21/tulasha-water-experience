@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { toast } from "sonner";
-import { Droplets, Plus, RefreshCw } from "lucide-react";
+import { Droplets, Minus, Plus, RefreshCw } from "lucide-react";
 import { PRODUCTS, useCart, type Product } from "@/lib/cart-context";
 import { productImage } from "@/components/tulasha/ProductImage";
 import { Bubbles, WaveDivider } from "@/components/tulasha/WaterBackground";
@@ -13,7 +13,7 @@ export const Route = createFileRoute("/products")({
       {
         name: "description",
         content:
-          "Shop Tulasha bottled water in 500ml, 1L, 1.5L, 5L, 10L and 18.9L, plus 18.9L & 10L refills. Fresh from the Aberdare spring.",
+          "Shop Tulasha bottled water in 1L, 1.5L, 5L, 10L and 18.9L, plus 18.9L & 10L refills. Fresh from the Aberdare spring.",
       },
     ],
   }),
@@ -21,14 +21,17 @@ export const Route = createFileRoute("/products")({
 });
 
 function ProductCard({ p, index }: { p: Product; index: number }) {
-  const { add } = useCart();
+  const { items, add, increment, decrement } = useCart();
+  const cartItem = items.find((item) => item.id === p.id);
+  const qty = cartItem?.quantity ?? 0;
+
   return (
     <Reveal
       as="article"
       delay={index * 80}
       className="glass tilt-3d group relative flex flex-col overflow-hidden rounded-[2rem] p-8"
     >
-      <div className="pointer-events-none absolute -top-16 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full bg-aqua/25 blur-3xl transition-all group-hover:bg-aqua/50" />
+      <div className="pointer-events-none absolute -top-16 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full bg-aqua/25 blur-3xl transition-all group-hover:bg-aqua/40" />
       <div className="relative flex h-64 items-center justify-center">
         <img
           src={productImage(p.id)}
@@ -55,15 +58,41 @@ function ProductCard({ p, index }: { p: Product; index: number }) {
             {p.unit}
           </div>
         </div>
-        <button
-          className="btn-crystal inline-flex items-center gap-2"
-          onClick={() => {
-            add(p);
-            toast.success(`${p.name} added to cart`);
-          }}
-        >
-          <Plus className="h-4 w-4" /> Add
-        </button>
+
+        {qty === 0 ? (
+          <button
+            type="button"
+            className="btn-crystal inline-flex items-center gap-2"
+            onClick={() => {
+              add(p);
+              toast.success(`${p.name} added to cart`);
+            }}
+          >
+            <Plus className="h-4 w-4" /> Add
+          </button>
+        ) : (
+          <div className="inline-flex items-center gap-2 rounded-full border border-royal/20 bg-white/90 px-2 py-1.5 shadow-sm">
+            <button
+              type="button"
+              aria-label={`Decrease ${p.name} quantity`}
+              onClick={() => decrement(p.id)}
+              className="flex h-8 w-8 items-center justify-center rounded-full bg-ice text-ocean transition-colors hover:bg-royal hover:text-white"
+            >
+              <Minus className="h-4 w-4" />
+            </button>
+            <span className="min-w-[2rem] text-center font-display text-base font-semibold text-ocean">
+              {qty}
+            </span>
+            <button
+              type="button"
+              aria-label={`Increase ${p.name} quantity`}
+              onClick={() => increment(p.id)}
+              className="flex h-8 w-8 items-center justify-center rounded-full bg-royal text-white transition-colors hover:bg-ocean"
+            >
+              <Plus className="h-4 w-4" />
+            </button>
+          </div>
+        )}
       </div>
     </Reveal>
   );
@@ -109,7 +138,7 @@ function Products() {
               </h2>
             </div>
             <p className="hidden max-w-sm text-sm text-muted-foreground md:block">
-              Prices below are per pack (or per piece for larger sizes). Bulk & wholesale rates available on request.
+              Prices below are per pack (or per piece for larger sizes). Bulk &amp; wholesale rates available on request.
             </p>
           </Reveal>
 
